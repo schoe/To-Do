@@ -4,10 +4,10 @@
 
 To-Do app. Spring Boot REST API + Angular SPA.
 See `SPEC.md` for features and requirements.
-UI reference images are in `docs/design` folder.
+UI reference images and the approved mobile/tablet/desktop wireframes (`wireframes.md`) are in the `docs/design` folder.
 
 Status: all build-order steps in SPEC section 9 are done (backend, Home, Add/Edit, Lists, tablet/desktop
-layout, polish/accessibility), plus the Completed view. The project is not a git repository yet.
+layout, polish/accessibility), plus the Completed view. Git repository on `main`, no remote yet.
 
 ## Repo Layout
 
@@ -216,6 +216,9 @@ ng build                    # production build
   from `backend/` or the repo root.
 - "Unable to determine Dialect without JDBC metadata" means the database login failed. Look further up the log
   for the real cause (e.g. `password authentication failed`).
+- `ApiAcceptanceTest` (`@SpringBootTest` + MockMvc) covers SPEC section 10 end to end against the local `tododb`.
+  It replaces the `Clock` with a movable one set to 2099, rolls back each test, and compares counts before and
+  after, because the database holds the user's real tasks. Keep it in step when the API or its rules change.
 - `TodoRepositoryTest` runs against the local `tododb`. Each test rolls back and uses a far-future date, so no
   data is left behind and existing rows don't interfere.
 - When testing by hand, prefix test data with `UI check` and delete it afterwards. The database holds the

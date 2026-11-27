@@ -244,7 +244,8 @@ Use it for look and feel: rounded cards, pastel colors, generous spacing, circul
 - Touch targets at least 44x44px on mobile.
 - Add hover and keyboard focus styles on desktop.
 - Colors, spacing, radii and fonts are defined once as CSS variables (design tokens) and reused everywhere.
-- **Before writing UI code**, Claude proposes the tablet and desktop wireframes (text/ASCII is fine) for approval. (Done; approved layout below.)
+- **Before writing UI code**, Claude proposes the tablet and desktop wireframes (text/ASCII is fine) for approval. (Done. All three approved layouts are in `docs/design/wireframes.md`;
+  the desktop one is repeated below.)
 
 Approved desktop layout (> 1024px):
 
@@ -311,7 +312,10 @@ green were adjusted to meet WCAG AA contrast.
 
 ## 8. Non-Functional Requirements
 
-- Backend: service-layer unit tests; controller tests for each endpoint; validation covered by tests. (71 tests, including repository tests against local Postgres.)
+- Backend: service-layer unit tests; controller tests for each endpoint; validation covered by tests. (88 tests,
+  including repository tests against local Postgres.)
+- End-to-end API acceptance tests (`ApiAcceptanceTest`) check the API acceptance criteria in section 10 through
+  every layer against local Postgres, with a clock fixed in 2099. A rebuild can be checked by running them.
 - Frontend: service tests with mocked HTTP; components with logic are tested. (94 tests.)
 - Basic accessibility: labels on inputs, keyboard operable, visible focus, sufficient contrast, `aria-label` on icon-only buttons.
   - Text contrast at least 4.5:1, form-field borders at least 3:1.
@@ -320,6 +324,29 @@ green were adjusted to meet WCAG AA contrast.
   - The OS "reduce motion" setting is respected.
   - Overdue is also announced as text, not only shown in red.
 - Works in current Chrome, Firefox, Safari, Edge.
+
+### 8.1 Versions used
+
+The build files pin these, and a rebuild should use the same ones. `frontend/package-lock.json` holds the
+exact frontend tree.
+
+| Area      | Item                         | Version |
+| --------- | ---------------------------- | ------- |
+| Backend   | JDK                          | 25 |
+|           | Spring Boot (parent)         | 4.2.0 |
+|           | Maven (wrapper)              | 3.10.2 (wrapper 3.3.4) |
+|           | MapStruct                    | 1.6.3 |
+|           | lombok-mapstruct-binding     | 0.2.0 |
+|           | springdoc-openapi            | 3.2.1 |
+|           | Lombok, Hibernate, PostgreSQL driver, Jackson | managed by Spring Boot 4.2.0 |
+| Database  | PostgreSQL                   | 17 |
+| Frontend  | Node                         | 26.13.1 |
+|           | npm (`packageManager`)       | 12.2.3 |
+|           | Angular (core, CLI, build)   | 22.3.0 |
+|           | TypeScript                   | 6.0.3 |
+|           | RxJS                         | 7.8.2 |
+|           | Vitest                       | 5.1.2 |
+|           | jsdom                        | 31.0.1 |
 
 ## 9. Build Order (suggested)
 
