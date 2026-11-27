@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "D:/dev/vibe-coding/To-Do/backend/mvnw.cmd",
+      "runtimeArgs": ["-q", "spring-boot:run"],
+      "cwd": "D:/dev/vibe-coding/To-Do/backend",
+      "port": 8080,
+      "url": "http://localhost:8080"
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "D:/dev/tools/node-v26.13.1-win-x64/node.exe",
+      "runtimeArgs": ["node_modules/@angular/cli/bin/ng.js", "serve", "--port", "4200"],
+      "cwd": "D:/dev/vibe-coding/To-Do/frontend",
+      "port": 4200
+    }
+  ]
+}

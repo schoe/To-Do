@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>My To-Do</title>
+  <!-- Background: app accent blue -->
+  <rect width="64" height="64" rx="14" fill="#2563eb"/>
+
+  <!-- Checklist card -->
+  <rect x="25" y="8" width="31" height="42" rx="5" fill="#ffffff"/>
+  <!-- Row 1: done -->
+  <path d="M30 17.5l3 3 5.5-6" fill="none" stroke="#4caf7d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="15.5" width="10" height="3.2" rx="1.6" fill="#b4c4ff"/>
+  <!-- Row 2: done -->
+  <path d="M30 28.5l3 3 5.5-6" fill="none" stroke="#4caf7d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="26.5" width="10" height="3.2" rx="1.6" fill="#b4c4ff"/>
+  <!-- Row 3: still to do -->
+  <rect x="30.5" y="36" width="7" height="7" rx="2" fill="none" stroke="#b4c4ff" stroke-width="2.4"/>
+  <rect x="42" y="38" width="10" height="3.2" rx="1.6" fill="#b4c4ff"/>
+
+  <!-- Person in front of the list (outlined in blue so it separates from the card) -->
+  <g fill="#fff38a" stroke="#2563eb" stroke-width="3">
+    <path d="M4 62 v-3 a15 15 0 0 1 30 0 v3 z"/>
+    <circle cx="19" cy="33" r="8.5"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<main class="page">
+  <header class="header">
+    @if (!layout.isDesktop()) {
+      <a class="back" routerLink="/" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      </a>
+    }
+    <h1>All Task List</h1>
+    <button type="button" class="new-btn" (click)="openCreate()">+ New list</button>
+  </header>
+
+  @if (lists.error()) {
+    <div class="state state--error" role="alert">
+      <p>Couldn't load lists. {{ loadError() }}</p>
+      <button type="button" class="retry-btn" (click)="lists.reload()">Retry</button>
+    </div>
+  } @else if (!lists.hasValue()) {
+    <p class="state" role="status" aria-live="polite">Loading lists…</p>
+  } @else if (lists.value().length === 0) {
+    <div class="state state--empty">
+      <p>No lists yet. Create one to group your tasks.</p>
+      <button type="button" class="retry-btn" (click)="openCreate()">+ New list</button>
+    </div>
+  } @else {
+    <ul class="cards" [attr.aria-busy]="lists.isLoading()">
+      @for (list of lists.value(); track list.id) {
+        <li class="cards__item">
+          <app-list-card [list]="list" />
+        </li>
+      }
+    </ul>
+  }
+</main>
+
+@if (formOpen()) {
+  <app-list-form-dialog
+    [saving]="saving()"
+    [serverError]="formError()"
+    [serverFieldErrors]="formFieldErrors()"
+    (save)="create($event)"
+    (closed)="formOpen.set(false)"
+  />
+}

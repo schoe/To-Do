@@ -1,0 +1,22 @@
+@if (layout.isDesktop()) {
+  <a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to content</a>
+}
+
+<div class="shell" [class.shell--desktop]="layout.isDesktop()">
+  @if (layout.isDesktop()) {
+    <app-sidebar class="shell__sidebar" />
+  }
+  <div #main id="main-content" class="shell__main" tabindex="-1">
+    <router-outlet />
+  </div>
+</div>
+
+@if (confirm.pending(); as request) {
+  <app-confirm-dialog
+    [title]="request.title"
+    [message]="request.message"
+    [confirmLabel]="request.confirmLabel"
+    [danger]="request.danger ?? false"
+    (answered)="confirm.answer($event)"
+  />
+}

@@ -1,0 +1,68 @@
+.dialog {
+  width: min(400px, calc(100% - 2 * var(--space-4)));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: rgb(20 20 40 / 45%);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.btn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+}
+
+.btn--secondary:hover {
+  background: var(--color-border);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn--primary:hover,
+.btn--danger:hover {
+  filter: brightness(1.08);
+}

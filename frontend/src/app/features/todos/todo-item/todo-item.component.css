@@ -1,0 +1,240 @@
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.item--done .title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* Circle checkbox with a 44px touch target */
+.check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  background: var(--color-surface-strong);
+  cursor: pointer;
+}
+
+.check__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.check__circle {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+}
+
+.check__input:checked + .check__circle {
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 3px var(--color-surface-strong);
+}
+
+.check:has(.check__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.body {
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.meta--overdue {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.meta__part {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.title {
+  margin: var(--space-1) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.subtasks {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subtask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+}
+
+.subtask__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.subtask__title--done {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.subtask-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* On narrow screens the buttons wrap below the input */
+.subtask-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.field-error {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+.pill-btn,
+.link-btn,
+.icon-btn,
+.menu__item {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pill-btn {
+  margin-top: var(--space-2);
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-strong);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+}
+
+.link-btn {
+  color: var(--color-accent);
+  padding: 0 var(--space-2);
+}
+
+.link-btn--muted {
+  color: var(--color-text-muted);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.icon-btn--small {
+  width: 32px;
+  height: 32px;
+  font-size: 1.125rem;
+}
+
+.icon-btn:hover,
+.pill-btn:hover {
+  background: var(--color-border);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu__list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 140px;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-strong);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 15%);
+}
+
+.menu__item {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.menu__item:hover {
+  background: var(--color-surface);
+}
+
+.menu__item--danger {
+  color: var(--color-danger);
+}

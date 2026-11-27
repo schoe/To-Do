@@ -1,0 +1,34 @@
+<div class="tiles" role="group" aria-label="Task filters">
+  @for (tile of tiles; track tile.filter) {
+    <button
+      type="button"
+      class="tile tile--{{ tile.filter }}"
+      [class.tile--selected]="selected() === tile.filter"
+      [attr.aria-pressed]="selected() === tile.filter"
+      [attr.aria-label]="tile.label + ': ' + count(tile.filter) + ' tasks'"
+      (click)="selectedChange.emit(tile.filter)"
+    >
+      <span class="tile__icon" aria-hidden="true">
+        @switch (tile.filter) {
+          @case ('today') {
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>
+          }
+          @case ('scheduled') {
+            <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+          }
+          @case ('all') {
+            <svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-5l2 2M19 12a7 7 0 0 1-12 5l-2-2M19 4v5h-5M5 20v-5h5" /></svg>
+          }
+          @case ('overdue') {
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" /><path d="M12 9v4M9 3h6M12 13l-3 2" /></svg>
+          }
+          @case ('completed') {
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>
+          }
+        }
+      </span>
+      <span class="tile__label">{{ tile.label }}</span>
+      <span class="tile__count">{{ count(tile.filter) }}</span>
+    </button>
+  }
+</div>

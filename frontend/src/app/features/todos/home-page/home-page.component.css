@@ -1,0 +1,158 @@
+.page {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) 96px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.lists-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.lists-link:hover {
+  background: var(--color-border);
+}
+
+.greeting {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+.subtitle {
+  min-height: 1.4em;
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.tasks {
+  margin-top: var(--space-5);
+}
+
+.tasks__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.state {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.state p {
+  margin: 0 0 var(--space-3);
+}
+
+.state--error {
+  color: var(--color-danger);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.alert__close {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: none;
+  color: inherit;
+  font-size: 1.25rem;
+}
+
+.retry-btn,
+.add-btn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+/* Mobile and tablet use the floating button; desktop uses the header button (SPEC 7.5). */
+.add-btn {
+  display: none;
+}
+
+.fab {
+  position: fixed;
+  right: max(var(--space-5), calc((100vw - var(--content-max-width)) / 2));
+  bottom: var(--space-5);
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-fab);
+}
+
+.fab svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--color-accent-contrast);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.fab:hover,
+.retry-btn:hover,
+.add-btn:hover {
+  filter: brightness(1.08);
+}
+
+@media (min-width: 1025px) {
+  .add-btn {
+    display: inline-block;
+  }
+
+  .fab {
+    display: none;
+  }
+}

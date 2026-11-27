@@ -1,0 +1,119 @@
+/*
+ * Design tokens (SPEC 7.7). Defined once here and reused by every component stylesheet.
+ * Colors are sampled from docs/design/mobile-reference.png; adjust to taste.
+ */
+:root {
+  /* Summary tiles */
+  --color-today: #b4c4ff;
+  --color-scheduled: #fff38a;
+  --color-all: #cff2e5;
+  --color-overdue: #ffc2f2;
+  --color-completed: #e4dbff;
+
+  /* Accent: "+" button, links. #2563eb gives 5.2:1 with white text (WCAG AA). */
+  --color-accent: #2563eb;
+  --color-accent-contrast: #ffffff;
+
+  /* Text and surfaces */
+  --color-text: #1c1c28;
+  --color-text-muted: #6b6b7b;
+  --color-bg: #ffffff;
+  --color-surface: #f3f6fd;
+  --color-surface-strong: #ffffff;
+  /* Decorative separators only */
+  --color-border: #e3e7f2;
+  /* Form-field outlines: 3:1 against white (WCAG 1.4.11) */
+  --color-border-strong: #8a94ad;
+  /* 4.9:1 on the light red alert background, 5.4:1 on --color-surface */
+  --color-danger: #c5221f;
+  --color-danger-bg: #fde8e7;
+  --color-focus: #2563eb;
+
+  /* List palette tokens (a list's color may be a hex or one of these names) */
+  --list-pink: #f8ddf7;
+  --list-blue: #b4c4ff;
+  --list-yellow: #fff38a;
+  --list-green: #4caf7d;
+  --list-rose: #ffc2f2;
+  --list-mint: #cff2e5;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+
+  /* Layout */
+  --touch-target: 44px;
+  --content-max-width: 800px;
+  --sidebar-width: 300px;
+  --shadow-fab: 0 6px 16px rgb(37 99 235 / 35%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect the OS "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,15 @@
+<a
+  class="card"
+  [routerLink]="['/lists', list().id]"
+  [style.background]="background()"
+  [attr.aria-label]="list().name + ', ' + taskLabel() + ', ' + list().completedCount + ' completed'"
+>
+  <div class="row">
+    <h2 class="name">{{ list().name }}</h2>
+    <span class="badge">{{ list().completedCount }} Completed</span>
+  </div>
+  <div class="row">
+    <span class="count">{{ taskLabel() }}</span>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8M5 21h14" /></svg>
+  </div>
+</a>

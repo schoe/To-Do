@@ -1,0 +1,48 @@
+<dialog appModalDialog class="dialog" aria-labelledby="list-form-title" (dismissed)="closed.emit()">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header class="header">
+      <h2 id="list-form-title">{{ isEdit ? 'Edit list' : 'New list' }}</h2>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="closed.emit()">×</button>
+    </header>
+
+    @if (serverError(); as message) {
+      <p class="alert" role="alert">{{ message }}</p>
+    }
+
+    <div class="field">
+      <label for="list-name">Name <span aria-hidden="true">*</span></label>
+      <input
+        id="list-name"
+        formControlName="name"
+        maxlength="50"
+        required
+        autofocus
+        autocomplete="off"
+        [attr.aria-invalid]="!!nameError()"
+        [attr.aria-describedby]="nameError() ? 'list-name-error' : null"
+      />
+      @if (nameError(); as error) {
+        <p id="list-name-error" class="field-error">{{ error }}</p>
+      }
+    </div>
+
+    <fieldset class="field">
+      <legend>Color</legend>
+      <div class="swatches">
+        @for (swatch of swatches(); track swatch.value) {
+          <label class="swatch" [style.background]="listColor(swatch.value)" [title]="swatch.label">
+            <input type="radio" formControlName="color" [value]="swatch.value" />
+            <span class="visually-hidden">{{ swatch.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <footer class="actions">
+      <button type="button" class="btn btn--secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : isEdit ? 'Save' : 'Create list' }}
+      </button>
+    </footer>
+  </form>
+</dialog>

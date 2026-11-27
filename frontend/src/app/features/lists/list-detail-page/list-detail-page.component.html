@@ -1,0 +1,131 @@
+<main class="page">
+  <header class="header">
+    @if (!layout.isDesktop()) {
+      <a class="back" routerLink="/lists" aria-label="Back to all lists">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      </a>
+    }
+    @if (list(); as l) {
+      <span class="dot" [style.background]="color()" aria-hidden="true"></span>
+      <h1>{{ l.name }}</h1>
+      @if (layout.isDesktop()) {
+        <button type="button" class="pill pill--primary" (click)="actions.openCreate(listId())">+ Add task</button>
+      }
+      <button type="button" class="pill" (click)="openListForm()">Edit</button>
+      <button type="button" class="pill pill--danger" (click)="deleteList()">Delete</button>
+    } @else {
+      <h1>List</h1>
+    }
+  </header>
+
+  @if (listActionError(); as message) {
+    <div class="alert" role="alert">
+      <span>{{ message }}</span>
+      <button type="button" class="alert__close" aria-label="Dismiss error" (click)="listActionError.set(null)">×</button>
+    </div>
+  }
+  @if (actions.actionError(); as message) {
+    <div class="alert" role="alert">
+      <span>{{ message }}</span>
+      <button type="button" class="alert__close" aria-label="Dismiss error" (click)="actions.actionError.set(null)">
+        ×
+      </button>
+    </div>
+  }
+
+  @if (notFound()) {
+    <div class="state" role="alert">
+      <p>This list doesn't exist (it may have been deleted).</p>
+      <a class="btn" routerLink="/lists">Back to all lists</a>
+    </div>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>Couldn't load this list. {{ loadError() }}</p>
+      <button type="button" class="btn" (click)="refresh()">Retry</button>
+    </div>
+  } @else if (!list() || !todos.hasValue()) {
+    <p class="state" role="status" aria-live="polite">Loading tasks…</p>
+  } @else if (todos.value().length === 0) {
+    <div class="state">
+      <p>No tasks in this list yet.</p>
+      <button type="button" class="btn" (click)="actions.openCreate(listId())">+ Add task</button>
+    </div>
+  } @else {
+    <section aria-labelledby="open-heading">
+      <h2 id="open-heading" class="section-title">To do ({{ openTodos().length }})</h2>
+      @if (openTodos().length === 0) {
+        <p class="hint">All done in this list!</p>
+      }
+      <ul class="list">
+        @for (todo of openTodos(); track todo.id) {
+          <li>
+            <app-todo-item
+              [todo]="todo"
+              [now]="now()"
+              [busy]="actions.isBusy(todo.id)"
+              (completedChange)="actions.setCompleted(todo, $event)"
+              (editRequested)="actions.openEdit(todo)"
+              (deleteRequested)="actions.deleteTodo(todo)"
+              (subtaskToggle)="actions.toggleSubtask(todo, $event)"
+              (subtaskAdd)="actions.addSubtask(todo, $event)"
+              (subtaskDelete)="actions.deleteSubtask(todo, $event)"
+            />
+          </li>
+        }
+      </ul>
+    </section>
+
+    @if (completedTodos().length > 0) {
+      <section aria-labelledby="done-heading">
+        <h2 id="done-heading" class="section-title">Completed ({{ completedTodos().length }})</h2>
+        <ul class="list">
+          @for (todo of completedTodos(); track todo.id) {
+            <li>
+              <app-todo-item
+                [todo]="todo"
+                [now]="now()"
+                [busy]="actions.isBusy(todo.id)"
+                (completedChange)="actions.setCompleted(todo, $event)"
+                (editRequested)="actions.openEdit(todo)"
+                (deleteRequested)="actions.deleteTodo(todo)"
+                (subtaskToggle)="actions.toggleSubtask(todo, $event)"
+                (subtaskAdd)="actions.addSubtask(todo, $event)"
+                (subtaskDelete)="actions.deleteSubtask(todo, $event)"
+              />
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  }
+
+  @if (list() && !layout.isDesktop()) {
+    <button type="button" class="fab" aria-label="Add task to this list" (click)="actions.openCreate(listId())">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+  }
+</main>
+
+@if (actions.formState(); as state) {
+  <app-todo-form-dialog
+    [todo]="state.mode === 'edit' ? state.todo : null"
+    [defaultListId]="state.mode === 'create' ? state.listId : null"
+    [lists]="lists.hasValue() ? lists.value() : []"
+    [saving]="actions.saving()"
+    [serverError]="actions.formError()"
+    [serverFieldErrors]="actions.formFieldErrors()"
+    (save)="actions.saveForm($event)"
+    (closed)="actions.closeForm()"
+  />
+}
+
+@if (listFormOpen()) {
+  <app-list-form-dialog
+    [list]="list()"
+    [saving]="listSaving()"
+    [serverError]="listFormError()"
+    [serverFieldErrors]="listFormFieldErrors()"
+    (save)="saveList($event)"
+    (closed)="listFormOpen.set(false)"
+  />
+}

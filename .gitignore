@@ -1,0 +1,21 @@
+# Root ignores. backend/ and frontend/ have their own .gitignore for build output.
+
+# Secrets: never commit local env files (templates like .env.example are fine)
+.env
+.env.*
+!.env.example
+
+# Personal Claude Code settings (shared ones in .claude/ are committed)
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.idea/
+*.iml
+.vscode/
+!frontend/.vscode/
+*.swp

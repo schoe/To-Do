@@ -1,0 +1,116 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.back:hover {
+  background: var(--color-surface);
+}
+
+.back svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.new-btn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.new-btn:hover {
+  background: var(--color-border);
+}
+
+.retry-btn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.state {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.state p {
+  margin: 0 0 var(--space-3);
+}
+
+.state--error {
+  color: var(--color-danger);
+}
+
+/* Mobile: stacked, overlapping cards (as in the design) */
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards__item {
+  position: relative;
+}
+
+.cards__item + .cards__item {
+  margin-top: calc(-1 * var(--space-5));
+}
+
+/* Tablet: 2-column grid; desktop: 3 columns. No overlap. */
+@media (min-width: 640px) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .cards__item + .cards__item {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1025px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

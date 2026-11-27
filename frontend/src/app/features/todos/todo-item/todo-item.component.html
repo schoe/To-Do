@@ -1,0 +1,111 @@
+<article class="item" [class.item--done]="todo().completed" [attr.aria-busy]="busy()">
+  <label class="check">
+    <input
+      type="checkbox"
+      class="check__input"
+      [checked]="todo().completed"
+      [disabled]="busy()"
+      (change)="completedChange.emit($any($event.target).checked)"
+    />
+    <span class="check__circle" aria-hidden="true"></span>
+    <span class="visually-hidden">Mark "{{ todo().title }}" as {{ todo().completed ? 'not done' : 'done' }}</span>
+  </label>
+
+  <div class="body">
+    @if (dateLabel() || timeLabel()) {
+      <p class="meta" [class.meta--overdue]="overdue()">
+        @if (dateLabel(); as date) {
+          <span class="meta__part">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+            {{ date }}
+          </span>
+        }
+        @if (timeLabel(); as time) {
+          <span class="meta__part">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7" /><path d="M12 9v4M10 3h4" /></svg>
+            {{ time }}
+          </span>
+        }
+        @if (overdue()) {
+          <span class="visually-hidden">(overdue)</span>
+        }
+      </p>
+    }
+
+    <h3 class="title">{{ todo().title }}</h3>
+
+    @if (doneLabel(); as done) {
+      <p class="done">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+        Done {{ done }}
+      </p>
+    }
+
+    @if (todo().subtasks.length > 0) {
+      <ul class="subtasks" aria-label="Sub-tasks">
+        @for (subtask of todo().subtasks; track subtask.id) {
+          <li class="subtask">
+            <label class="subtask__label">
+              <input
+                type="checkbox"
+                [checked]="subtask.completed"
+                [disabled]="busy()"
+                (change)="subtaskToggle.emit({ subtask, completed: $any($event.target).checked })"
+              />
+              <span [class.subtask__title--done]="subtask.completed">{{ subtask.title }}</span>
+            </label>
+            <button
+              type="button"
+              class="icon-btn icon-btn--small"
+              [disabled]="busy()"
+              [attr.aria-label]="'Delete sub-task ' + subtask.title"
+              (click)="subtaskDelete.emit(subtask)"
+            >
+              ×
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (addingSubtask()) {
+      <form class="subtask-form" (submit)="$event.preventDefault(); submitSubtask()" (keydown.escape)="cancelSubtask()">
+        <label class="visually-hidden" [attr.for]="'new-subtask-' + todo().id">New sub-task</label>
+        <input
+          class="subtask-input"
+          [id]="'new-subtask-' + todo().id"
+          [formControl]="newSubtask"
+          placeholder="Sub-task title"
+          maxlength="200"
+        />
+        <button type="submit" class="link-btn" [disabled]="busy()">Add</button>
+        <button type="button" class="link-btn link-btn--muted" (click)="cancelSubtask()">Cancel</button>
+      </form>
+      @if (newSubtask.touched && newSubtask.invalid) {
+        <p class="field-error" role="alert">Sub-task title is required (max 200 characters).</p>
+      }
+    } @else if (!todo().completed) {
+      <button type="button" class="pill-btn" [disabled]="busy()" (click)="startAddSubtask()">+ Add Sub-Task</button>
+    }
+  </div>
+
+  <div class="menu" (focusout)="onMenuFocusOut($event)">
+    <button
+      type="button"
+      class="icon-btn menu__toggle"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-controls]="'actions-' + todo().id"
+      [attr.aria-label]="'Actions for ' + todo().title"
+      [disabled]="busy()"
+      (click)="toggleMenu()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="18" cy="12" r="1.5" /></svg>
+    </button>
+    @if (menuOpen()) {
+      <div class="menu__list" [id]="'actions-' + todo().id">
+        <button type="button" class="menu__item" (click)="edit()">Edit</button>
+        <button type="button" class="menu__item menu__item--danger" (click)="remove()">Delete</button>
+      </div>
+    }
+  </div>
+</article>

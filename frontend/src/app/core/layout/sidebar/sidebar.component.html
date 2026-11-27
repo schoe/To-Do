@@ -1,0 +1,67 @@
+<nav class="sidebar" aria-label="Main navigation">
+  <a class="greeting" routerLink="/">
+    <span class="greeting__hello">Hello, {{ userName }},</span>
+    <span class="greeting__subtitle">{{ subtitle() }}</span>
+  </a>
+
+  <app-summary-tiles
+    [summary]="summary.hasValue() ? summary.value() : undefined"
+    [selected]="selectedFilter()"
+    (selectedChange)="goToFilter($event)"
+  />
+
+  <section class="lists" aria-labelledby="sidebar-lists-heading">
+    <h2 id="sidebar-lists-heading" class="lists__heading">My Lists</h2>
+
+    @if (lists.error()) {
+      <p class="lists__state lists__state--error" role="alert">
+        Couldn't load lists.
+        <button type="button" class="link-btn" (click)="lists.reload()">Retry</button>
+      </p>
+    } @else if (!lists.hasValue()) {
+      <p class="lists__state" role="status">Loading…</p>
+    } @else if (lists.value().length === 0) {
+      <p class="lists__state">No lists yet.</p>
+    } @else {
+      <ul class="lists__items">
+        @for (list of lists.value(); track list.id) {
+          <li>
+            <a
+              class="list-link"
+              [routerLink]="['/lists', list.id]"
+              routerLinkActive="list-link--active"
+              ariaCurrentWhenActive="page"
+            >
+              <span class="dot" [style.background]="listColor(list.color)" aria-hidden="true"></span>
+              <span class="list-link__name">{{ list.name }}</span>
+              <span class="list-link__count" [attr.aria-label]="list.completedCount + ' of ' + list.taskCount + ' completed'">
+                {{ list.completedCount }}/{{ list.taskCount }}
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+
+    <button type="button" class="nav-btn" (click)="openCreate()">+ New list</button>
+    <a
+      class="nav-btn"
+      routerLink="/lists"
+      routerLinkActive="nav-btn--active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      All lists ›
+    </a>
+  </section>
+</nav>
+
+@if (formOpen()) {
+  <app-list-form-dialog
+    [saving]="saving()"
+    [serverError]="formError()"
+    [serverFieldErrors]="formFieldErrors()"
+    (save)="create($event)"
+    (closed)="formOpen.set(false)"
+  />
+}

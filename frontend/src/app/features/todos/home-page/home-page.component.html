@@ -1,0 +1,81 @@
+<main class="page">
+  @if (layout.isDesktop()) {
+    <h1 class="visually-hidden">Tasks</h1>
+  } @else {
+    <header class="header">
+      <div>
+        <h1 class="greeting">Hello, {{ userName }},</h1>
+        <p class="subtitle">{{ subtitle() }}</p>
+      </div>
+      <a class="lists-link" routerLink="/lists">Lists ›</a>
+    </header>
+
+    <app-summary-tiles
+      [summary]="summary.hasValue() ? summary.value() : undefined"
+      [selected]="selectedFilter()"
+      (selectedChange)="selectFilter($event)"
+    />
+  }
+
+  <section class="tasks" aria-labelledby="tasks-heading">
+    <div class="tasks__header">
+      <h2 id="tasks-heading">{{ heading() }}</h2>
+      <button type="button" class="add-btn" (click)="actions.openCreate()">+ Add task</button>
+    </div>
+
+    @if (actions.actionError(); as message) {
+      <div class="alert" role="alert">
+        <span>{{ message }}</span>
+        <button type="button" class="alert__close" aria-label="Dismiss error" (click)="actions.actionError.set(null)">
+          ×
+        </button>
+      </div>
+    }
+
+    @if (todos.error()) {
+      <div class="state state--error" role="alert">
+        <p>Couldn't load tasks. {{ loadError() }}</p>
+        <button type="button" class="retry-btn" (click)="refresh()">Retry</button>
+      </div>
+    } @else if (!todos.hasValue()) {
+      <p class="state" role="status" aria-live="polite">Loading tasks…</p>
+    } @else if (todos.value().length === 0) {
+      <p class="state state--empty">{{ emptyMessage() }}</p>
+    } @else {
+      <ul class="list" [attr.aria-busy]="todos.isLoading()">
+        @for (todo of todos.value(); track todo.id) {
+          <li>
+            <app-todo-item
+              [todo]="todo"
+              [now]="now()"
+              [busy]="actions.isBusy(todo.id)"
+              (completedChange)="actions.setCompleted(todo, $event)"
+              (editRequested)="actions.openEdit(todo)"
+              (deleteRequested)="actions.deleteTodo(todo)"
+              (subtaskToggle)="actions.toggleSubtask(todo, $event)"
+              (subtaskAdd)="actions.addSubtask(todo, $event)"
+              (subtaskDelete)="actions.deleteSubtask(todo, $event)"
+            />
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <button type="button" class="fab" aria-label="Add task" (click)="actions.openCreate()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+  </button>
+</main>
+
+@if (actions.formState(); as state) {
+  <app-todo-form-dialog
+    [todo]="state.mode === 'edit' ? state.todo : null"
+    [defaultListId]="state.mode === 'create' ? state.listId : null"
+    [lists]="lists.hasValue() ? lists.value() : []"
+    [saving]="actions.saving()"
+    [serverError]="actions.formError()"
+    [serverFieldErrors]="actions.formFieldErrors()"
+    (save)="actions.saveForm($event)"
+    (closed)="actions.closeForm()"
+  />
+}

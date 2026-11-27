@@ -1,0 +1,107 @@
+<dialog #dialog appModalDialog class="dialog" aria-labelledby="todo-form-title" (dismissed)="closed.emit()">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header class="header">
+      <h2 id="todo-form-title">{{ isEdit ? 'Edit task' : 'Add task' }}</h2>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="closed.emit()">×</button>
+    </header>
+
+    @if (serverError(); as message) {
+      <p class="alert" role="alert">{{ message }}</p>
+    }
+
+    <div class="field">
+      <label for="todo-title">Title <span aria-hidden="true">*</span></label>
+      <input
+        id="todo-title"
+        formControlName="title"
+        maxlength="200"
+        required
+        autofocus
+        autocomplete="off"
+        [attr.aria-invalid]="!!errorFor('title')"
+        [attr.aria-describedby]="errorFor('title') ? 'todo-title-error' : null"
+      />
+      @if (errorFor('title'); as error) {
+        <p id="todo-title-error" class="field-error">{{ error }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="todo-description">Description</label>
+      <textarea
+        id="todo-description"
+        formControlName="description"
+        rows="3"
+        maxlength="2000"
+        [attr.aria-invalid]="!!errorFor('description')"
+        [attr.aria-describedby]="errorFor('description') ? 'todo-description-error' : null"
+      ></textarea>
+      @if (errorFor('description'); as error) {
+        <p id="todo-description-error" class="field-error">{{ error }}</p>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="todo-due-date">Due date</label>
+        <input id="todo-due-date" type="date" formControlName="dueDate" />
+      </div>
+      <div class="field">
+        <label for="todo-due-time">Due time</label>
+        <input
+          id="todo-due-time"
+          type="time"
+          formControlName="dueTime"
+          [attr.aria-invalid]="!!errorFor('dueTime')"
+          [attr.aria-describedby]="errorFor('dueTime') ? 'todo-due-time-error' : null"
+        />
+        @if (errorFor('dueTime'); as error) {
+          <p id="todo-due-time-error" class="field-error">{{ error }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="todo-list">List</label>
+      <select id="todo-list" formControlName="listId">
+        <option [ngValue]="null">No list</option>
+        @for (list of lists(); track list.id) {
+          <option [ngValue]="list.id">{{ list.name }}</option>
+        }
+      </select>
+    </div>
+
+    @if (!isEdit) {
+      <fieldset class="field subtasks" formArrayName="subtasks">
+        <legend>Sub-tasks</legend>
+        @for (control of subtasks.controls; track control; let i = $index) {
+          <div class="subtask">
+            <label class="visually-hidden" [attr.for]="'subtask-' + i">Sub-task {{ i + 1 }}</label>
+            <input [id]="'subtask-' + i" [formControlName]="i" maxlength="200" placeholder="Sub-task title" />
+            <button
+              type="button"
+              class="icon-btn"
+              [attr.aria-label]="'Remove sub-task ' + (i + 1)"
+              (click)="removeSubtask(i)"
+            >
+              ×
+            </button>
+          </div>
+          @if (subtaskError(i); as error) {
+            <p class="field-error">{{ error }}</p>
+          }
+        }
+        <button type="button" class="link-btn" (click)="addSubtask()">+ Add Sub-Task</button>
+      </fieldset>
+    } @else {
+      <p class="hint">Sub-tasks can be added, ticked and removed on the task card.</p>
+    }
+
+    <footer class="actions">
+      <button type="button" class="btn btn--secondary" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : isEdit ? 'Save' : 'Add task' }}
+      </button>
+    </footer>
+  </form>
+</dialog>

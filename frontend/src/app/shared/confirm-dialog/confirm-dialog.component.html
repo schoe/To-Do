@@ -1,0 +1,25 @@
+<dialog
+  appModalDialog
+  class="dialog"
+  role="alertdialog"
+  aria-labelledby="confirm-title"
+  aria-describedby="confirm-message"
+  (dismissed)="answered.emit(false)"
+>
+  <div class="body">
+    <h2 id="confirm-title">{{ title() }}</h2>
+    <p id="confirm-message">{{ message() }}</p>
+    <div class="actions">
+      <button type="button" class="btn btn--secondary" autofocus (click)="answered.emit(false)">Cancel</button>
+      <button
+        type="button"
+        class="btn"
+        [class.btn--danger]="danger()"
+        [class.btn--primary]="!danger()"
+        (click)="answered.emit(true)"
+      >
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</dialog>
