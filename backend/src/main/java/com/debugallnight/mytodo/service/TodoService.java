@@ -16,6 +16,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 import com.debugallnight.mytodo.mapper.TodoMapper;
 import com.debugallnight.mytodo.model.Subtask;
 import com.debugallnight.mytodo.model.Todo;

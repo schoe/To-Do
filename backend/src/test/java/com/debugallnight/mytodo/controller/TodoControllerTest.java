@@ -39,7 +39,7 @@ import com.debugallnight.mytodo.model.Todo;
 import com.debugallnight.mytodo.model.TodoFilter;
 import com.debugallnight.mytodo.model.TodoList;
 import com.debugallnight.mytodo.model.TodoSummary;
-import com.debugallnight.mytodo.service.ResourceNotFoundException;
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 import com.debugallnight.mytodo.service.TodoService;
 
 @WebMvcTest(TodoController.class)

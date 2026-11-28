@@ -27,8 +27,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.debugallnight.mytodo.mapper.TodoListMapperImpl;
 import com.debugallnight.mytodo.model.TodoList;
 import com.debugallnight.mytodo.model.TodoListWithCounts;
-import com.debugallnight.mytodo.service.DuplicateResourceException;
-import com.debugallnight.mytodo.service.ResourceNotFoundException;
+import com.debugallnight.mytodo.exception.DuplicateResourceException;
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 import com.debugallnight.mytodo.service.TodoListService;
 
 @WebMvcTest(TodoListController.class)

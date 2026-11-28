@@ -3,6 +3,7 @@ package com.debugallnight.mytodo.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 import com.debugallnight.mytodo.mapper.SubtaskMapper;
 import com.debugallnight.mytodo.model.Subtask;
 import com.debugallnight.mytodo.model.Todo;

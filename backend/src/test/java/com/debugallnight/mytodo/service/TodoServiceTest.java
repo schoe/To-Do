@@ -24,6 +24,7 @@ import org.mockito.Spy;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 import com.debugallnight.mytodo.mapper.TodoMapper;
 import com.debugallnight.mytodo.mapper.TodoMapperImpl;
 import com.debugallnight.mytodo.model.Subtask;

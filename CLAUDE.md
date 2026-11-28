@@ -47,7 +47,8 @@ Layers are separated by package:
 ```
 com.debugallnight.mytodo
 ├── controller/   # REST endpoints only. No business logic. Also GlobalExceptionHandler.
-├── service/      # Business logic. Transaction boundaries live here. Also the service exceptions.
+├── service/      # Business logic. Transaction boundaries live here.
+├── exception/    # Custom exceptions thrown by services (ResourceNotFoundException, DuplicateResourceException).
 ├── repository/   # Spring Data JPA interfaces, TodoSpecifications, projections.
 ├── dto/          # Request/response objects. Never expose entities. Also the DueTimeRequiresDueDate constraint.
 ├── model/        # JPA entities, plus domain values (TodoFilter, TodoSummary, TodoListWithCounts).
@@ -76,7 +77,7 @@ How these rules are applied (keep following the same patterns):
 - **Derived categories** (Today, Scheduled, Overdue, All, Completed) are JPA `Specification`s in
   `TodoSpecifications`. The filtered list and the summary counts use the same specification, so they always
   agree.
-- **Errors:** throw `ResourceNotFoundException` (404) or `DuplicateResourceException` (409) from services.
+- **Errors:** throw `ResourceNotFoundException` (404) or `DuplicateResourceException` (409), both in `exception/`, from services.
   `GlobalExceptionHandler` extends `ResponseEntityExceptionHandler` so every error, including Spring MVC's own,
   uses the single `ApiErrorResponse` shape `{ timestamp, status, error, message, fieldErrors[] }`.
 - **Avoid N+1 queries:** list and detail queries use `@EntityGraph(attributePaths = {"list", "subtasks"})`.

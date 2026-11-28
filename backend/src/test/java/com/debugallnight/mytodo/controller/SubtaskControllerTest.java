@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.debugallnight.mytodo.mapper.SubtaskMapperImpl;
 import com.debugallnight.mytodo.model.Subtask;
-import com.debugallnight.mytodo.service.ResourceNotFoundException;
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 import com.debugallnight.mytodo.service.SubtaskService;
 
 @WebMvcTest(SubtaskController.class)

@@ -19,8 +19,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.debugallnight.mytodo.dto.ApiErrorResponse;
-import com.debugallnight.mytodo.service.DuplicateResourceException;
-import com.debugallnight.mytodo.service.ResourceNotFoundException;
+import com.debugallnight.mytodo.exception.DuplicateResourceException;
+import com.debugallnight.mytodo.exception.ResourceNotFoundException;
 
 import lombok.extern.slf4j.Slf4j;
 
