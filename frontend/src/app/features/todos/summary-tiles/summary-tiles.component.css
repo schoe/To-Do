@@ -27,19 +27,45 @@
   transform: translateY(-1px);
 }
 
-.tile--today { background: var(--color-today); }
-.tile--scheduled { background: var(--color-scheduled); }
-.tile--all { background: var(--color-all); }
-.tile--overdue { background: var(--color-overdue); }
+.tile--today { --tile-color: var(--color-today); }
+.tile--scheduled { --tile-color: var(--color-scheduled); }
+.tile--all { --tile-color: var(--color-all); }
+.tile--overdue { --tile-color: var(--color-overdue); }
+.tile--completed { --tile-color: var(--color-completed); }
+
+.tile {
+  background: var(--tile-color);
+  /* Color of the edge that pulses: the tile itself, or its outline when selected */
+  --tile-edge: var(--tile-color);
+}
 
 /* Completed sits under the others and spans the full width */
 .tile--completed {
   grid-column: 1 / -1;
-  background: var(--color-completed);
 }
 
 .tile--selected {
   border-color: var(--color-text);
+  --tile-edge: var(--color-text);
+}
+
+/* A count went up: the tile's edge grows by 1.5px over 0.5s, then shrinks back over 0.5s (PULSE_MS). */
+.tile--pulse {
+  animation: tile-pulse 1000ms ease-in-out;
+}
+
+@keyframes tile-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--tile-edge);
+  }
+
+  50% {
+    box-shadow: 0 0 0 1.5px var(--tile-edge);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 var(--tile-edge);
+  }
 }
 
 .tile__icon {

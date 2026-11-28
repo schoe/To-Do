@@ -216,6 +216,10 @@ Use it for look and feel: rounded cards, pastel colors, generous spacing, circul
 - **"Lists ›" button** in the header (phone and tablet) opens All Lists. It takes the place of the design's out-of-scope bell and menu icons.
 - **Summary tiles** (2x2 on mobile): Today, Scheduled, All, Overdue. Each has an icon, label, count, and its own pastel color. Tapping a tile filters the task list below.
 - **Completed tile**: full width under All and Overdue (lavender). Shows completed tasks, most recent first, each with when it was done; a task can be un-ticked from there.
+- When a tile's count goes up (a new task due today, a task completed, ...), its edge grows by 1.5px over
+  0.5s and shrinks back over another 0.5s, so the change is noticed. This applies to every tile (Today, Scheduled, All,
+  Overdue, Completed), not on page load and not when a count goes down. A selected tile's outline thickens
+  instead. Skipped with the OS "reduce motion" setting.
 - The selected tile has an outline and is kept in the URL (`/?filter=overdue`), so it survives a reload and can be bookmarked. No filter means Today.
 - **Task list** titled "Today's Task" (changes to match the selected tile: "Scheduled", "All Tasks", "Overdue", "Completed"). Each row:
   - circle checkbox to complete (or un-complete). The row fades out over 0.5s before the change is sent, so it
@@ -374,7 +378,7 @@ green were adjusted to meet WCAG AA contrast.
   including repository tests against local Postgres.)
 - End-to-end API acceptance tests (`ApiAcceptanceTest`) check the API acceptance criteria in section 10 through
   every layer against local Postgres, with a clock fixed in 2099. A rebuild can be checked by running them.
-- Frontend: service tests with mocked HTTP; components with logic are tested. (148 tests.)
+- Frontend: service tests with mocked HTTP; components with logic are tested. (154 tests.)
 - Basic accessibility: labels on inputs, keyboard operable, visible focus, sufficient contrast, `aria-label` on icon-only buttons.
   - Text contrast at least 4.5:1, form-field borders at least 3:1.
   - Dialogs return focus to the button that opened them. Confirm dialogs focus Cancel first.

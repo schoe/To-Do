@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 
 import { SummaryResponse, TodoFilter } from '../todo.models';
+
+/** How long a tile's border pulses after its count goes up: 0.5s to grow, 0.5s to shrink back. */
+export const PULSE_MS = 1000;
 
 interface Tile {
   filter: TodoFilter;
@@ -28,6 +31,47 @@ export class SummaryTilesComponent {
     { filter: 'overdue', label: 'Overdue' },
     { filter: 'completed', label: 'Completed' },
   ];
+
+  /** Tiles whose count just went up; their border pulses for PULSE_MS. */
+  protected readonly pulsing = signal<ReadonlySet<TodoFilter>>(new Set());
+  private previous: SummaryResponse | undefined;
+  private readonly timers = new Map<TodoFilter, ReturnType<typeof setTimeout>>();
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.timers.forEach((timer) => clearTimeout(timer)));
+
+    // Compare each new summary with the last one; a count that went up (e.g. a new task due today) pulses
+    // its tile. Nothing pulses on the first load, and counts that go down don't pulse.
+    effect(() => {
+      const summary = this.summary();
+      if (!summary) {
+        return; // loading or failed: keep the last counts to compare against
+      }
+      const previous = this.previous;
+      this.previous = summary;
+      if (previous) {
+        this.tiles
+          .map((tile) => tile.filter)
+          .filter((filter) => summary[filter] > previous[filter])
+          .forEach((filter) => this.pulse(filter));
+      }
+    });
+  }
+
+  private pulse(filter: TodoFilter): void {
+    clearTimeout(this.timers.get(filter));
+    this.pulsing.update((set) => new Set(set).add(filter));
+    this.timers.set(
+      filter,
+      setTimeout(() => {
+        this.pulsing.update((set) => {
+          const next = new Set(set);
+          next.delete(filter);
+          return next;
+        });
+      }, PULSE_MS),
+    );
+  }
 
   protected count(filter: TodoFilter): string {
     const summary = this.summary();

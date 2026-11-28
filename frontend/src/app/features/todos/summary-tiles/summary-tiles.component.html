@@ -4,6 +4,7 @@
       type="button"
       class="tile tile--{{ tile.filter }}"
       [class.tile--selected]="selected() === tile.filter"
+      [class.tile--pulse]="pulsing().has(tile.filter)"
       [attr.aria-pressed]="selected() === tile.filter"
       [attr.aria-label]="tile.label + ': ' + count(tile.filter) + ' tasks'"
       (click)="selectedChange.emit(tile.filter)"
