@@ -8,7 +8,7 @@ layout, not exact spacing or colors; tokens are in SPEC 7.7 and `frontend/src/st
 
 ```
 ┌──────────────────────────────┐
-│ Hello, Jack,       [Lists ›] │
+│ Hello, Jack ✎      [Lists ›] │
 │ You have work today          │
 │ ┌────────────┐┌────────────┐ │
 │ │◷ Today   6 ││◷ Sched.  5 │ │
@@ -33,7 +33,7 @@ layout, not exact spacing or colors; tokens are in SPEC 7.7 and `frontend/src/st
 
 ```
 ┌────────────────────────────────────────────────────┐
-│ Hello, Jack,                             [Lists ›] │
+│ Hello, Jack ✎                            [Lists ›] │
 │ You have work today                                │
 │ ┌──────────┐┌──────────┐┌──────────┐┌──────────┐   │
 │ │◷ Today  6││◷ Sched. 5││⟳ All   14││◔ Overdue3│   │
@@ -60,10 +60,12 @@ layout, not exact spacing or colors; tokens are in SPEC 7.7 and `frontend/src/st
 ## Desktop (> 1024px)
 
 The sidebar is always visible, so there is no back arrow and no "Lists ›" button.
+On wide screens the sidebar and main area are one centered block, at most sidebar + ~800px wide
+(see `desktop-reference.png`).
 
 ```
 ┌──────────────────────┬─────────────────────────────────────────────────┐
-│ Hello, Jack,         │   Today's Task                    [+ Add task]  │
+│ Hello, Jack ✎        │   Today's Task                    [+ Add task]  │
 │ You have work today  │   ┌─────────────────────────────────────────┐   │
 │ ┌────────┐┌────────┐ │   │ ○  📅 Today ⏱ 4:50 PM                ⋯ │   │
 │ │Today  6││Sched. 5│ │   │    Project retrospective                │   │
@@ -94,3 +96,5 @@ Add/Edit     → centered modal (~520px) on desktop; bottom sheet on mobile
    "Overdue", "Completed"). The selected tile gets an outline.
 3. **Sidebar list rows** show completed/total counts, like "7/15". The open list is highlighted.
 4. **Completed tile:** under All and Overdue, spanning the whole tile grid, at every width.
+5. **Greeting name:** asked once in a popup ("Not now" leaves "Hello there"). Only the first name is shown.
+   The greeting and its pencil (✎) are one button that reopens the popup; a long name is cut off with "…".

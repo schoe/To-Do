@@ -17,6 +17,20 @@ export function parseIsoDate(value: string): Date {
   return new Date(y, m - 1, d);
 }
 
+/** Minutes added to "now" for a new task's default due time. */
+export const DEFAULT_DUE_MINUTES_AHEAD = 5;
+
+/**
+ * Default due date and time for a new task: now plus 5 minutes, in local time ("2026-11-28", "14:35").
+ * Near midnight the date moves to tomorrow with the time, so the default is never already overdue.
+ */
+export function defaultDue(now: Date): { dueDate: string; dueTime: string } {
+  const due = new Date(now.getTime() + DEFAULT_DUE_MINUTES_AHEAD * 60_000);
+  const hours = String(due.getHours()).padStart(2, '0');
+  const minutes = String(due.getMinutes()).padStart(2, '0');
+  return { dueDate: toIsoDate(due), dueTime: `${hours}:${minutes}` };
+}
+
 /** "HH:mm" from "HH:mm" or "HH:mm:ss". */
 export function toInputTime(value: string | null): string {
   return value ? value.slice(0, 5) : '';

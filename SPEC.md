@@ -26,7 +26,7 @@ A personal to-do app where tasks have due dates, sub-tasks, and belong to colore
 
 ### Out of scope (for now)
 
-- User accounts / login (the greeting name is a placeholder)
+- User accounts / login (there is one user; only their name is stored, for the greeting)
 - Notifications (bell icon in the design)
 - Top-right menu icon in the design
 - Recurring tasks, reminders, sharing, attachments
@@ -95,6 +95,17 @@ Use these words consistently in UI, API and code.
 **[DECISION]** Deleting a task deletes its sub-tasks.
 **[DECISION]** Completing every sub-task does NOT auto-complete the parent task. Completing the parent does not change its sub-tasks.
 **[DECISION]** Completing an already-completed task keeps its original `completedAt`.
+
+### UserProfile
+
+The app's single user (there are no accounts). Table `user_profile`, at most one row, created the first time a
+name is saved.
+
+| Field                 | Type    | Required | Notes                              |
+| --------------------- | ------- | -------- | ---------------------------------- |
+| id                    | Long    | yes      | generated                          |
+| name                  | String  | yes      | max 50 chars, not blank, trimmed   |
+| createdAt / updatedAt | Instant | yes      |                                    |
 
 ### Derived values (computed by query, never stored)
 
@@ -165,6 +176,15 @@ DTOs: `TodoRequest`, `TodoResponse`, `TodoCompletedRequest`, `SubtaskRequest`, `
 - `taskCount` counts every task in the list, including completed ones.
 - There is no `GET /api/lists/{id}`. The single-list screen reads the list from `GET /api/lists`.
 
+### Profile
+
+| Method | Path         | Description        | Notes                                              |
+| ------ | ------------ | ------------------ | -------------------------------------------------- |
+| GET    | /api/profile | The user's name    | `{ name, updatedAt }`; both null until a name is set |
+| PUT    | /api/profile | Set the user's name | body `{ "name": "Jack" }`; creates the row the first time, then updates it |
+
+- DTOs: `ProfileRequest` (`name`: not blank, max 50), `ProfileResponse`.
+
 ### Errors
 
 - One JSON shape for all errors: `{ timestamp, status, error, message, fieldErrors[] }`.
@@ -181,7 +201,18 @@ Use it for look and feel: rounded cards, pastel colors, generous spacing, circul
 
 ### 7.1 Home screen
 
-- **Header**: "Hello, {name}" and a subtitle: "You have work today" when Today or Overdue > 0, otherwise "Nothing due today". Name is a placeholder **[DECISION: hardcoded "Jack" in a config constant for now]** (`core/config/app-config.ts`).
+- **Header**: "Hello, {first name}" (no trailing comma; only the first word of the saved name, so "Jane Doe"
+  shows "Hello, Jane") and a subtitle: "You have work today" when Today or Overdue > 0,
+  otherwise "Nothing due today". The name comes from `/api/profile`. With no saved name the greeting is
+  "Hello there".
+- **Name popup**: asked only once. On the first visit with no saved name, a small dialog ("Welcome! What's your
+  name?", placeholder "Jane Doe") opens on any page. Save stores the name in the database. "Not now", Escape or a
+  backdrop click skip it for good (remembered in the browser's localStorage, `mytodo.namePromptSkipped`). If the
+  profile can't be loaded, the app doesn't ask.
+- **Edit name**: the greeting and a small pencil after it are one button, in the Home header and the desktop
+  sidebar. Clicking the name or the pencil reopens the popup with the full saved name filled in ("Edit your name",
+  with Cancel instead of Not now). A long name is cut off with "…" so the pencil always stays visible. (The
+  sidebar greeting no longer links to Home; the tiles do that.)
 - **"Lists ›" button** in the header (phone and tablet) opens All Lists. It takes the place of the design's out-of-scope bell and menu icons.
 - **Summary tiles** (2x2 on mobile): Today, Scheduled, All, Overdue. Each has an icon, label, count, and its own pastel color. Tapping a tile filters the task list below.
 - **Completed tile**: full width under All and Overdue (lavender). Shows completed tasks, most recent first, each with when it was done; a task can be un-ticked from there.
@@ -219,6 +250,15 @@ Use it for look and feel: rounded cards, pastel colors, generous spacing, circul
 
 - Opens as a bottom sheet / full screen on mobile and a modal dialog on desktop.
 - Fields: title (required), description, due date, due time, list (dropdown), sub-tasks.
+- A new task starts with today's date and the time 5 minutes from now (local time). Near midnight the date
+  moves to tomorrow with the time. Both can be changed or cleared before saving.
+- Clicking anywhere in the due date field opens the browser's date picker, the same as its calendar icon.
+- Clicking the due time field (or its clock button) opens an iOS-style time wheel under the date/time row:
+  hour, minute and AM/PM columns (no AM/PM on 24-hour locales) that scroll and snap. The selected value sits in
+  the highlighted middle row with earlier values above and later ones below. The time updates as the wheels
+  move. Done, Enter or a click outside closes it; Escape closes only the wheel and restores the time it opened
+  with. Keyboard: Tab between columns, Arrow Up/Down, Page Up/Down (5), Home, End. Typing in the field still
+  works. Picking a time with no due date sets the date to today.
 - Validation messages next to each field.
 - The title field has focus when the dialog opens. Escape, the × button, Cancel or a click on the backdrop close it.
 - Sub-tasks can be entered when creating a task. When editing, they are changed on the task card instead.
@@ -251,7 +291,7 @@ Approved desktop layout (> 1024px):
 
 ```
 ┌──────────────────────┬─────────────────────────────────────────────────┐
-│ Hello, Jack,         │   Today's Task                    [+ Add task]  │
+│ Hello, Jack          │   Today's Task                    [+ Add task]  │
 │ You have work today  │   ┌─────────────────────────────────────────┐   │
 │ ┌────────┐┌────────┐ │   │ ○  📅 Today ⏱ 4:50 PM                ⋯ │   │
 │ │Today  6││Sched. 5│ │   │    Project retrospective                │   │
@@ -269,6 +309,8 @@ Approved desktop layout (> 1024px):
 └──────────────────────┴─────────────────────────────────────────────────┘
 ```
 
+- On wide screens the sidebar and the main area stay together as one centered block (at most sidebar + ~800px
+  wide), as in `docs/design/desktop-reference.png`, instead of the sidebar sitting at the far left edge.
 - The sidebar list rows show completed/total (e.g. "7/15"). The open list is highlighted. "+ New list" creates
   a list and opens it.
 - Clicking a sidebar tile from any page opens Home with that filter.
@@ -312,11 +354,11 @@ green were adjusted to meet WCAG AA contrast.
 
 ## 8. Non-Functional Requirements
 
-- Backend: service-layer unit tests; controller tests for each endpoint; validation covered by tests. (88 tests,
+- Backend: service-layer unit tests; controller tests for each endpoint; validation covered by tests. (97 tests,
   including repository tests against local Postgres.)
 - End-to-end API acceptance tests (`ApiAcceptanceTest`) check the API acceptance criteria in section 10 through
   every layer against local Postgres, with a clock fixed in 2099. A rebuild can be checked by running them.
-- Frontend: service tests with mocked HTTP; components with logic are tested. (94 tests.)
+- Frontend: service tests with mocked HTTP; components with logic are tested. (142 tests.)
 - Basic accessibility: labels on inputs, keyboard operable, visible focus, sufficient contrast, `aria-label` on icon-only buttons.
   - Text contrast at least 4.5:1, form-field borders at least 3:1.
   - Dialogs return focus to the button that opened them. Confirm dialogs focus Cancel first.
@@ -339,7 +381,9 @@ exact frontend tree.
 |           | lombok-mapstruct-binding     | 0.2.0 |
 |           | springdoc-openapi            | 3.2.1 |
 |           | Lombok, Hibernate, PostgreSQL driver, Jackson | managed by Spring Boot 4.2.0 |
-| Database  | PostgreSQL                   | 17 |
+|           | Flyway                       | 12.11.0 (managed) |
+| Database  | PostgreSQL                   | 17 (default Maven profile) |
+|           | H2 (`-Ph2`, in memory)       | 2.5.252 (managed) |
 | Frontend  | Node                         | 26.13.1 |
 |           | npm (`packageManager`)       | 12.2.3 |
 |           | Angular (core, CLI, build)   | 22.3.0 |
@@ -370,10 +414,13 @@ All steps are done.
 - [x] A task due yesterday counts as Overdue and not as Today.
 - [x] Summary counts match what the filtered lists return.
 - [x] Deleting a list keeps its tasks; deleting a task removes its sub-tasks.
-- [x] Every endpoint appears in Swagger UI (`/swagger-ui.html` loads; all 8 paths are in `/v3/api-docs`) and works (each was called during testing).
+- [x] Every endpoint appears in Swagger UI (`/swagger-ui.html` loads; all 9 paths are in `/v3/api-docs`) and works (each was called during testing).
 - [x] Home screen is usable at 360px, 768px and 1280px widths with no horizontal scrolling (checked at 375px, 768px and 1280px).
 - [x] Loading, error and empty states exist on every screen.
 - [x] Completed tasks are listed under the Completed tile, most recent first, and the Completed count matches.
+- [x] With no saved name, a popup asks for it once; after saving, the greeting reads "Hello, {name}" with no
+  trailing comma, using the first name only. After "Not now" it reads "Hello there" and the popup doesn't return.
+- [x] Clicking the greeting name or its pencil lets the user change their name; a long name never hides the pencil.
 
 ## 11. Open Questions
 
@@ -382,9 +429,13 @@ Answered (built with these answers; change them here if you disagree):
 - Should Overdue tasks also show in the default "Today" list, or only under the Overdue tile? **Only under Overdue.**
 - Is a task due today with a time that has passed "Overdue" immediately? **Yes.**
 - Do you want tasks without a due date at all? **Yes; they appear in All only.**
-- Greeting name: hardcode, make it configurable, or remove it until accounts exist? **Hardcoded "Jack" in `app-config.ts` for now.**
+- Greeting name: hardcode, make it configurable, or remove it until accounts exist? **Asked once in a popup and
+  stored in the `user_profile` table (`/api/profile`).**
 - Exact colors? **Chosen; see 7.7.**
-- Schema management: Hibernate `ddl-auto=update` while learning, or Flyway from the start? **`ddl-auto=update` for now.**
+- Schema management: Hibernate `ddl-auto=update` while learning, or Flyway from the start? **Flyway
+  (`db/migration`), with Hibernate `ddl-auto=validate`. The existing database was baselined at V1.**
+- Which databases? **PostgreSQL (default) and in-memory H2, chosen with a Maven profile (`-Ph2`). MySQL was
+  left out.**
 
 Still open:
 

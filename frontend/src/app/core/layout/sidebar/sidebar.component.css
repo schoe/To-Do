@@ -1,5 +1,7 @@
 .sidebar {
   display: grid;
+  /* One column that can't grow past the sidebar, so a long name is cut off instead of widening it. */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-5);
   padding: var(--space-5) var(--space-4);
@@ -8,11 +10,12 @@
 .greeting {
   display: grid;
   gap: var(--space-1);
-  color: var(--color-text);
-  text-decoration: none;
+  min-width: 0;
 }
 
 .greeting__hello {
+  /* Keeps its height while the name loads (the text is empty until then). */
+  min-height: 1.25em;
   font-size: var(--font-size-xl);
   font-weight: 500;
 }

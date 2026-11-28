@@ -1,10 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Observable, Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { ConfirmService } from '../../../core/confirm/confirm.service';
+import { ProfileService } from '../../../core/profile/profile.service';
 import { TodoListService } from '../../lists/todo-list.service';
 import { SubtaskService } from '../subtask.service';
 import { SummaryResponse, TodoQuery, TodoResponse } from '../todo.models';
@@ -47,6 +49,7 @@ describe('HomePageComponent', () => {
         provideRouter([]),
         { provide: TodoService, useValue: todoService },
         { provide: SubtaskService, useValue: { add: vi.fn(), update: vi.fn(), delete: vi.fn() } },
+        { provide: ProfileService, useValue: { greeting: signal('Hello, Jack'), edit: vi.fn() } },
         { provide: TodoListService, useValue: { getLists: () => of([]) } },
       ],
     });
@@ -73,7 +76,7 @@ describe('HomePageComponent', () => {
   it('shows the greeting, counts and today\'s tasks by default', async () => {
     await setup();
 
-    expect(el.querySelector('.greeting')?.textContent).toContain('Hello, Jack');
+    expect(el.querySelector('.greeting .greeting-btn__text')?.textContent).toBe('Hello, Jack');
     expect(el.querySelector('.subtitle')?.textContent).toContain('You have work today');
     expect(todoService.getTodos).toHaveBeenCalledWith({ filter: 'today' });
     expect(el.querySelector('#tasks-heading')?.textContent).toContain("Today's Task");

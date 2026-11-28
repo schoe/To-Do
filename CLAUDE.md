@@ -31,7 +31,8 @@ root/
 | Area     | Choice                                                         |
 | -------- | -------------------------------------------------------------- |
 | Backend  | Spring Boot 4.2.0, Java 25, Maven, Lombok                      |
-| Database | PostgreSQL 17 (local)                                          |
+| Database | PostgreSQL 17 (local, default) or in-memory H2, via Maven profile |
+| Schema   | Flyway migrations (`db/migration`); Hibernate only validates    |
 | Mapping  | MapStruct 1.6.3 (Entity <-> DTO), with lombok-mapstruct-binding |
 | API docs | Swagger / OpenAPI via springdoc-openapi 3.2.1                  |
 | Frontend | Angular 22, TypeScript 6 (strict), Vitest (CLI default runner) |
@@ -120,7 +121,9 @@ When unsure about Angular best practices, use the current official docs at angul
 
 - `core/` singleton services, interceptors, app-wide config
   - `api/api-error.ts` turns HTTP errors into user messages and per-field errors
-  - `config/app-config.ts` app constants (greeting name)
+  - `profile/` `ProfileService` (the user's name from `/api/profile`, the greeting, and whether the name popup
+    is open), `name-dialog/` (asked once on the first visit; "Not now" is kept in localStorage) and
+    `greeting-button/` (the greeting with the first name plus a pencil, one button that reopens the popup)
   - `confirm/confirm.service.ts` styled confirm dialog (use instead of `window.confirm`)
   - `data/data-sync.service.ts` tells the sidebar and pages to reload after any change
   - `layout/` `LayoutService` (desktop breakpoint as a signal) and the desktop `sidebar/`
@@ -129,6 +132,10 @@ When unsure about Angular best practices, use the current official docs at angul
   - `lists/` All Lists page, single-list page, list card, list dialog, list colors
 - `shared/` reusable "dumb" components, pipes, directives
   - `confirm-dialog/`, `directives/modal-dialog.directive.ts`, `validators/not-blank.validator.ts`
+  - `directives/open-picker-on-click.directive.ts`: put `appOpenPickerOnClick` on a date input so a click
+    anywhere in it opens the browser's picker
+  - `time-wheel/`: iOS-style time wheel (dumb; `value` "HH:mm" in, `valueChange`/`closed` out). The browser's
+    own time picker can't be styled, so the task form uses this instead and hides Chrome's clock icon
 
 ### Components
 
@@ -188,8 +195,10 @@ When unsure about Angular best practices, use the current official docs at angul
 ```bash
 # Backend (run from /backend). Needs JDK 25; an IDE running Maven or tests on JDK 21 fails with
 # "class file version 69.0".
-./mvnw spring-boot:run      # start API on :8080 (Swagger UI: /swagger-ui.html)
-./mvnw test                 # run tests (repository tests need Postgres running)
+./mvnw spring-boot:run      # start API on :8080 with PostgreSQL (Swagger UI: /swagger-ui.html)
+./mvnw spring-boot:run -Ph2 # same, on an in-memory H2 database (starts empty every time)
+./mvnw test                 # run tests on PostgreSQL (needs Postgres running)
+./mvnw test -Ph2            # run tests on H2, no Postgres needed
 ./mvnw clean package        # build
 
 # Frontend (run from /frontend). Node lives in D:\dev\tools\node-v26.13.1-win-x64; add it to PATH.
@@ -210,16 +219,30 @@ ng build                    # production build
 - Connection: `jdbc:postgresql://localhost:5432/tododb`
 - Postgres must be running before starting the backend. If the app fails with "connection refused", check the service first.
 - Claude must not create/drop databases or run destructive SQL without asking.
-- Schema changes: Hibernate ddl-auto=update in application.properties
+- **Database profiles** (Maven `-P`): `postgres` (default) and `h2`. Each profile adds its JDBC driver and sets
+  `db.profile`, which resource filtering writes into `spring.profiles.active=@db.profile@`. PostgreSQL settings
+  are in `application.properties`; `application-h2.properties` overrides them (in-memory, PostgreSQL mode,
+  `DATABASE_TO_LOWER`, `DEFAULT_NULL_ORDERING=HIGH`). The resources plugin uses `overwrite=true`, so switching
+  profiles works without `clean`. MySQL was considered and left out.
+- IntelliJ rebuilds `target/classes` with the profiles ticked in its Maven tool window, and can overwrite a
+  command-line `-Ph2` build. If the log says `profile is active: "postgres"` when H2 was wanted, tick `h2` there
+  (or rerun the Maven command).
+- **Schema changes go through Flyway.** Add a new file `backend/src/main/resources/db/migration/V<n>__<what>.sql`;
+  never edit a migration that has already run. The SQL must run on both PostgreSQL and H2 (PostgreSQL mode).
+  `ddl-auto=validate`, so Hibernate fails at startup if an entity and the tables disagree.
+- The local `tododb` was created by Hibernate before Flyway; it was baselined at version 1
+  (`baseline-on-migrate`), so `V1__create_schema.sql` never ran there. V1 matches that schema exactly. A
+  pre-Flyway backup is in Claude's scratchpad (`tododb-before-flyway.sql`) and may be cleaned up by the OS.
 - Credentials come from env vars `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `APP_TIME_ZONE`, or from
   `backend/.env` (gitignored; template in `backend/.env.example`). The `.env` file is found whether the app runs
   from `backend/` or the repo root.
 - "Unable to determine Dialect without JDBC metadata" means the database login failed. Look further up the log
   for the real cause (e.g. `password authentication failed`).
-- `ApiAcceptanceTest` (`@SpringBootTest` + MockMvc) covers SPEC section 10 end to end against the local `tododb`.
+- `ApiAcceptanceTest` (`@SpringBootTest` + MockMvc) covers SPEC section 10 end to end against the local `tododb`
+  (or H2 with `-Ph2`).
   It replaces the `Clock` with a movable one set to 2099, rolls back each test, and compares counts before and
   after, because the database holds the user's real tasks. Keep it in step when the API or its rules change.
-- `TodoRepositoryTest` runs against the local `tododb`. Each test rolls back and uses a far-future date, so no
+- `TodoRepositoryTest` runs against the local `tododb` (or H2 with `-Ph2`). Each test rolls back and uses a far-future date, so no
   data is left behind and existing rows don't interfere.
 - When testing by hand, prefix test data with `UI check` and delete it afterwards. The database holds the
   user's real tasks.

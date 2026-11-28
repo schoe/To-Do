@@ -1,0 +1,45 @@
+<dialog
+  appModalDialog
+  class="dialog"
+  aria-labelledby="name-dialog-title"
+  aria-describedby="name-dialog-hint"
+  (dismissed)="dismiss()"
+>
+  <form class="form" (submit)="submit($event)" novalidate>
+    <header>
+      <h2 id="name-dialog-title">{{ title() }}</h2>
+      <p id="name-dialog-hint" class="hint">It's used in the greeting at the top of the page.</p>
+    </header>
+
+    @if (serverError(); as message) {
+      <p class="alert" role="alert">{{ message }}</p>
+    }
+
+    <div class="field">
+      <label for="profile-name">Your name</label>
+      <input
+        id="profile-name"
+        [formControl]="name"
+        [attr.maxlength]="maxLength"
+        placeholder="Jane Doe"
+        required
+        autofocus
+        autocomplete="name"
+        [attr.aria-invalid]="!!nameError()"
+        [attr.aria-describedby]="nameError() ? 'profile-name-error' : null"
+      />
+      @if (nameError(); as error) {
+        <p id="profile-name-error" class="field-error">{{ error }}</p>
+      }
+    </div>
+
+    <footer class="actions">
+      <button type="button" class="btn btn--secondary" (click)="dismiss()">
+        {{ profile.editing() ? 'Cancel' : 'Not now' }}
+      </button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Save' }}
+      </button>
+    </footer>
+  </form>
+</dialog>

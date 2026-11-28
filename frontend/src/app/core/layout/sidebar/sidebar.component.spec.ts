@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -9,6 +9,7 @@ import { TodoListResponse } from '../../../features/lists/todo-list.models';
 import { TodoListService } from '../../../features/lists/todo-list.service';
 import { TodoService } from '../../../features/todos/todo.service';
 import { DataSync } from '../../data/data-sync.service';
+import { ProfileService } from '../../profile/profile.service';
 import { SidebarComponent } from './sidebar.component';
 
 @Component({ template: '' })
@@ -37,6 +38,7 @@ describe('SidebarComponent', () => {
           { path: 'lists/:id', component: EmptyPage },
         ]),
         { provide: TodoService, useValue: todoService },
+        { provide: ProfileService, useValue: { greeting: signal('Hello, Jack'), edit: vi.fn() } },
         { provide: TodoListService, useValue: listService },
       ],
     });
@@ -54,7 +56,7 @@ describe('SidebarComponent', () => {
   it('shows the greeting, counts and lists with completed/total', async () => {
     const { el } = await setup();
 
-    expect(el.querySelector('.greeting')?.textContent).toContain('Hello, Jack');
+    expect(el.querySelector('.greeting .greeting-btn__text')?.textContent).toBe('Hello, Jack');
     expect(el.querySelector('.greeting')?.textContent).toContain('You have work today');
     const link = el.querySelector<HTMLAnchorElement>('.list-link')!;
     expect(link.textContent).toContain('Grocery');

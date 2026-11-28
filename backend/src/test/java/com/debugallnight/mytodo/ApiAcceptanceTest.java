@@ -35,6 +35,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.debugallnight.mytodo.repository.UserProfileRepository;
 import com.jayway.jsonpath.JsonPath;
 
 /**
@@ -60,6 +61,8 @@ class ApiAcceptanceTest {
     private MockMvc mvc;
     @Autowired
     private MovableClock clock;
+    @Autowired
+    private UserProfileRepository profileRepository;
 
     @TestConfiguration
     static class ClockConfig {
@@ -289,7 +292,30 @@ class ApiAcceptanceTest {
         assertThat(paths.keySet()).containsExactlyInAnyOrder(
                 "/api/todos", "/api/todos/{id}", "/api/todos/{id}/completed", "/api/todos/summary",
                 "/api/todos/{todoId}/subtasks", "/api/todos/{todoId}/subtasks/{id}",
-                "/api/lists", "/api/lists/{id}");
+                "/api/lists", "/api/lists/{id}", "/api/profile");
+    }
+
+    // --- Profile (greeting name) ---
+
+    @Test
+    void profileNameIsSavedTrimmedAndKeptInOneRow() throws Exception {
+        send(put("/api/profile"), "{\"name\": \"  UI check name  \"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("UI check name"));
+        send(put("/api/profile"), "{\"name\": \"UI check renamed\"}").andExpect(status().isOk());
+
+        mvc.perform(get("/api/profile"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("UI check renamed"))
+                .andExpect(jsonPath("$.updatedAt", notNullValue()));
+        assertThat(profileRepository.count()).isEqualTo(1);
+    }
+
+    @Test
+    void blankProfileNameIsRejected() throws Exception {
+        send(put("/api/profile"), "{\"name\": \"\"}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("name")));
     }
 
     // --- Helpers ---

@@ -11,6 +11,10 @@
   </div>
 </div>
 
+@if (profile.dialogOpen()) {
+  <app-name-dialog />
+}
+
 @if (confirm.pending(); as request) {
   <app-confirm-dialog
     [title]="request.title"

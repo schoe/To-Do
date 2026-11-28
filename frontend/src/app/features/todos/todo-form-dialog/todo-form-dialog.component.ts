@@ -8,6 +8,7 @@ import {
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import {
@@ -21,9 +22,11 @@ import {
 } from '@angular/forms';
 
 import { ModalDialogDirective } from '../../../shared/directives/modal-dialog.directive';
+import { OpenPickerOnClickDirective } from '../../../shared/directives/open-picker-on-click.directive';
+import { TimeWheelComponent } from '../../../shared/time-wheel/time-wheel.component';
 import { notBlank } from '../../../shared/validators/not-blank.validator';
 import { TodoListResponse } from '../../lists/todo-list.models';
-import { toInputTime } from '../todo-dates';
+import { defaultDue, toInputTime, toIsoDate } from '../todo-dates';
 import { TodoRequest, TodoResponse } from '../todo.models';
 
 /** Same rule as the backend: a due time needs a due date. */
@@ -39,7 +42,7 @@ export function dueTimeRequiresDueDate(group: AbstractControl): ValidationErrors
  */
 @Component({
   selector: 'app-todo-form-dialog',
-  imports: [ReactiveFormsModule, ModalDialogDirective],
+  imports: [ReactiveFormsModule, ModalDialogDirective, OpenPickerOnClickDirective, TimeWheelComponent],
   templateUrl: './todo-form-dialog.component.html',
   styleUrl: './todo-form-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -84,7 +87,64 @@ export class TodoFormDialogComponent implements OnInit {
         listId: todo.listId,
       });
     } else {
-      this.form.controls.listId.setValue(this.defaultListId());
+      // A new task is due today, 5 minutes from now; both can be changed or cleared.
+      this.form.patchValue({ ...defaultDue(new Date()), listId: this.defaultListId() });
+    }
+  }
+
+  /** The iOS-style time wheel under the date/time row. */
+  protected readonly timeWheelOpen = signal(false);
+
+  protected openTimeWheel(): void {
+    const dueTime = this.form.controls.dueTime;
+    if (!dueTime.value) {
+      // Start the wheel somewhere useful instead of midnight.
+      this.setDueTime(defaultDue(new Date()).dueTime);
+    }
+    this.timeWheelOpen.set(true);
+  }
+
+  protected toggleTimeWheel(): void {
+    if (this.timeWheelOpen()) {
+      this.timeWheelOpen.set(false);
+    } else {
+      this.openTimeWheel();
+    }
+  }
+
+  /** Escape in the time field closes only the wheel, not the whole dialog. */
+  protected closeTimeWheel(event: Event): void {
+    if (this.timeWheelOpen()) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.timeWheelOpen.set(false);
+    }
+  }
+
+  /**
+   * After Done, Enter or Escape the focused wheel disappears, so put focus back on the time field.
+   * A click outside already moved focus somewhere else, so leave it there.
+   */
+  protected onTimeWheelClosed(): void {
+    this.timeWheelOpen.set(false);
+    afterNextRender(
+      () => {
+        const active = document.activeElement;
+        if (!active || active === document.body || !active.isConnected) {
+          this.dialog().nativeElement.querySelector<HTMLInputElement>('#todo-due-time')?.focus();
+        }
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /** A time from the wheel. A time needs a date, so an empty date becomes today. */
+  protected setDueTime(time: string): void {
+    const { dueDate, dueTime } = this.form.controls;
+    dueTime.setValue(time);
+    dueTime.markAsDirty();
+    if (!dueDate.value) {
+      dueDate.setValue(toIsoDate(new Date()));
     }
   }
 

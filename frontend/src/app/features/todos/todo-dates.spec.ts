@@ -1,4 +1,13 @@
-import { completedLabel, dueDateLabel, formatTime, isOverdue, parseIsoDate, toInputTime, toIsoDate } from './todo-dates';
+import {
+  completedLabel,
+  defaultDue,
+  dueDateLabel,
+  formatTime,
+  isOverdue,
+  parseIsoDate,
+  toInputTime,
+  toIsoDate,
+} from './todo-dates';
 
 describe('todo-dates', () => {
   // Friday 27 Nov 2026, 14:30:15 local time
@@ -37,6 +46,20 @@ describe('todo-dates', () => {
 
     expect(completedLabel(earlierToday, now, 'en-US')).toBe('Today, 9:05 AM');
     expect(completedLabel(yesterday, now, 'en-US')).toBe('Yesterday, 4:50 PM');
+  });
+
+  describe('defaultDue', () => {
+    it('is today, 5 minutes from now', () => {
+      expect(defaultDue(new Date(2026, 10, 28, 14, 30, 45))).toEqual({ dueDate: '2026-11-28', dueTime: '14:35' });
+    });
+
+    it('rolls over the hour', () => {
+      expect(defaultDue(new Date(2026, 10, 28, 9, 58))).toEqual({ dueDate: '2026-11-28', dueTime: '10:03' });
+    });
+
+    it('moves to tomorrow near midnight, so it is never already overdue', () => {
+      expect(defaultDue(new Date(2026, 10, 28, 23, 57))).toEqual({ dueDate: '2026-11-29', dueTime: '00:02' });
+    });
   });
 
   describe('isOverdue', () => {

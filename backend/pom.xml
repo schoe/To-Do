@@ -47,10 +47,10 @@
 		</dependency>
 
 		<dependency>
-			<groupId>org.postgresql</groupId>
-			<artifactId>postgresql</artifactId>
-			<scope>runtime</scope>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
 		</dependency>
+		<!-- The JDBC driver and Flyway database module come from the database profile below. -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -83,8 +83,61 @@
 		</dependency>
 	</dependencies>
 
+	<!--
+		Database profiles. Pick one with -P: postgres (default) or h2.
+		  ./mvnw spring-boot:run          -> PostgreSQL (application.properties)
+		  ./mvnw spring-boot:run -Ph2     -> in-memory H2 (application-h2.properties)
+		  ./mvnw test -Ph2                -> run every test on H2, no Postgres needed
+		If you are using mvn then mvn -Dspring-boot.run.profiles=h2 -Ph2 spring-boot:run
+		Each profile adds its driver and sets db.profile, which application.properties turns into the
+		active Spring profile (resource filtering, @db.profile@).
+	-->
+	<profiles>
+		<profile>
+			<id>postgres</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<db.profile>postgres</db.profile>
+			</properties>
+			<dependencies>
+				<dependency>
+					<groupId>org.postgresql</groupId>
+					<artifactId>postgresql</artifactId>
+					<scope>runtime</scope>
+				</dependency>
+				<dependency>
+					<groupId>org.flywaydb</groupId>
+					<artifactId>flyway-database-postgresql</artifactId>
+				</dependency>
+			</dependencies>
+		</profile>
+		<profile>
+			<id>h2</id>
+			<properties>
+				<db.profile>h2</db.profile>
+			</properties>
+			<dependencies>
+				<dependency>
+					<groupId>com.h2database</groupId>
+					<artifactId>h2</artifactId>
+					<scope>runtime</scope>
+				</dependency>
+			</dependencies>
+		</profile>
+	</profiles>
+
 	<build>
 		<plugins>
+			<plugin>
+				<!-- Always re-filter resources, so switching -P database profiles takes effect without "clean". -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<configuration>
+					<overwrite>true</overwrite>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

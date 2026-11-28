@@ -12,7 +12,14 @@
   margin-bottom: var(--space-4);
 }
 
+.header__text {
+  flex: 1 1 auto;
+  /* Lets a long name shrink (and be cut off) instead of pushing "Lists ›" off screen. */
+  min-width: 0;
+}
+
 .lists-link {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
@@ -28,6 +35,8 @@
 }
 
 .greeting {
+  /* Keeps its height while the name loads (the text is empty until then). */
+  min-height: 1.25em;
   margin: 0;
   font-size: var(--font-size-xl);
   font-weight: 500;

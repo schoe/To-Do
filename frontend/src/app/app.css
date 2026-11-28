@@ -1,7 +1,10 @@
+/* Sidebar and main area stay together as one centered block on wide screens (docs/design/desktop-reference.png). */
 .shell--desktop {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  max-width: calc(var(--sidebar-width) + var(--content-max-width) + 2 * var(--space-4));
   min-height: 100dvh;
+  margin-inline: auto;
 }
 
 .shell__sidebar {

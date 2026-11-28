@@ -162,3 +162,49 @@ button {
 .btn--secondary:hover {
   background: var(--color-border);
 }
+
+/* The whole field opens the picker (the date: OpenPickerOnClickDirective; the time: the time wheel). */
+#todo-due-date,
+#todo-due-time {
+  cursor: pointer;
+}
+
+/* Due time: our own clock button replaces the browser's, which would open its own picker instead of the wheel. */
+.time-input {
+  position: relative;
+}
+
+#todo-due-time {
+  padding-right: calc(var(--touch-target) + var(--space-1));
+}
+
+#todo-due-time::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.time-input__btn {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.time-input__btn:hover {
+  background: var(--color-border);
+}
+
+.time-input__btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

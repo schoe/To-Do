@@ -4,8 +4,9 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter, map } from 'rxjs';
 
 import { errorMessage, fieldErrors } from '../../api/api-error';
-import { APP_CONFIG } from '../../config/app-config';
 import { DataSync } from '../../data/data-sync.service';
+import { GreetingButtonComponent } from '../../profile/greeting-button/greeting-button.component';
+import { ProfileService } from '../../profile/profile.service';
 import { ListFormDialogComponent } from '../../../features/lists/list-form-dialog/list-form-dialog.component';
 import { listColor } from '../../../features/lists/list-colors';
 import { TodoListRequest } from '../../../features/lists/todo-list.models';
@@ -20,7 +21,7 @@ import { TodoService } from '../../../features/todos/todo.service';
  */
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive, SummaryTilesComponent, ListFormDialogComponent],
+  imports: [RouterLink, RouterLinkActive, SummaryTilesComponent, ListFormDialogComponent, GreetingButtonComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +32,7 @@ export class SidebarComponent {
   private readonly router = inject(Router);
   private readonly dataSync = inject(DataSync);
 
-  protected readonly userName = APP_CONFIG.userName;
+  protected readonly profile = inject(ProfileService);
   protected readonly listColor = listColor;
 
   protected readonly summary = rxResource({ stream: () => this.todoService.getSummary() });

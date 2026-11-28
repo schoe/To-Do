@@ -1,8 +1,8 @@
 <nav class="sidebar" aria-label="Main navigation">
-  <a class="greeting" routerLink="/">
-    <span class="greeting__hello">Hello, {{ userName }},</span>
+  <div class="greeting">
+    <app-greeting-button class="greeting__hello" />
     <span class="greeting__subtitle">{{ subtitle() }}</span>
-  </a>
+  </div>
 
   <app-summary-tiles
     [summary]="summary.hasValue() ? summary.value() : undefined"

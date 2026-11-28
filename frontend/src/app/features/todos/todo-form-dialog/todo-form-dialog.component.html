@@ -44,22 +44,49 @@
     <div class="row">
       <div class="field">
         <label for="todo-due-date">Due date</label>
-        <input id="todo-due-date" type="date" formControlName="dueDate" />
+        <input id="todo-due-date" type="date" formControlName="dueDate" appOpenPickerOnClick />
       </div>
       <div class="field">
         <label for="todo-due-time">Due time</label>
-        <input
-          id="todo-due-time"
-          type="time"
-          formControlName="dueTime"
-          [attr.aria-invalid]="!!errorFor('dueTime')"
-          [attr.aria-describedby]="errorFor('dueTime') ? 'todo-due-time-error' : null"
-        />
+        <div class="time-input" #timeField>
+          <!-- Clicking the field opens the time wheel below; typing still works. -->
+          <input
+            id="todo-due-time"
+            type="time"
+            formControlName="dueTime"
+            aria-controls="todo-due-time-wheel"
+            [attr.aria-expanded]="timeWheelOpen()"
+            [attr.aria-invalid]="!!errorFor('dueTime')"
+            [attr.aria-describedby]="errorFor('dueTime') ? 'todo-due-time-error' : null"
+            (click)="openTimeWheel()"
+            (keydown.escape)="closeTimeWheel($event)"
+          />
+          <button
+            type="button"
+            class="time-input__btn"
+            aria-label="Choose time"
+            aria-controls="todo-due-time-wheel"
+            [attr.aria-expanded]="timeWheelOpen()"
+            (click)="toggleTimeWheel()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 2.5" /></svg>
+          </button>
+        </div>
         @if (errorFor('dueTime'); as error) {
           <p id="todo-due-time-error" class="field-error">{{ error }}</p>
         }
       </div>
     </div>
+
+    @if (timeWheelOpen()) {
+      <app-time-wheel
+        id="todo-due-time-wheel"
+        [value]="form.controls.dueTime.value"
+        [anchor]="timeField"
+        (valueChange)="setDueTime($event)"
+        (closed)="onTimeWheelClosed()"
+      />
+    }
 
     <div class="field">
       <label for="todo-list">List</label>

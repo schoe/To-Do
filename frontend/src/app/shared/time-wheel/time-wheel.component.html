@@ -1,0 +1,31 @@
+<div class="wheel" role="group" aria-label="Choose a time">
+  <div class="wheel__band" aria-hidden="true"></div>
+  @for (column of columns(); track column.key) {
+    <div
+      #column
+      class="wheel__column"
+      [class.wheel__column--narrow]="column.key === 'period'"
+      role="listbox"
+      tabindex="0"
+      [attr.aria-label]="column.label"
+      [attr.aria-activedescendant]="optionId(column, selectedIndex(column))"
+      (scroll)="onScroll(column, $any($event.target))"
+      (keydown)="onKeydown($event, column)"
+    >
+      @for (option of column.options; track option.value; let i = $index) {
+        <div
+          class="wheel__option"
+          role="option"
+          [id]="optionId(column, i)"
+          [attr.aria-selected]="i === selectedIndex(column)"
+          (click)="select(column, i)"
+        >
+          {{ option.label }}
+        </div>
+      }
+    </div>
+  }
+</div>
+<div class="actions">
+  <button type="button" class="done" (click)="closed.emit()">Done</button>
+</div>

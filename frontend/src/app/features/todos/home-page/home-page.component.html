@@ -3,8 +3,8 @@
     <h1 class="visually-hidden">Tasks</h1>
   } @else {
     <header class="header">
-      <div>
-        <h1 class="greeting">Hello, {{ userName }},</h1>
+      <div class="header__text">
+        <h1 class="greeting"><app-greeting-button /></h1>
         <p class="subtitle">{{ subtitle() }}</p>
       </div>
       <a class="lists-link" routerLink="/lists">Lists ›</a>

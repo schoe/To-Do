@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 
 import { TodoRequest, TodoResponse } from '../todo.models';
 import { TodoFormDialogComponent } from './todo-form-dialog.component';
@@ -46,9 +47,74 @@ describe('TodoFormDialogComponent', () => {
     expect(el.querySelector('#todo-title')?.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('pre-fills a new task with today and the time 5 minutes from now', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 10, 28, 14, 30));
+    try {
+      await create();
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(el.querySelector<HTMLInputElement>('#todo-due-date')!.value).toBe('2026-11-28');
+    expect(el.querySelector<HTMLInputElement>('#todo-due-time')!.value).toBe('14:35');
+  });
+
+  it('lets the default due date and time be cleared', async () => {
+    await create();
+    setValue('#todo-title', 'Someday');
+    setValue('#todo-due-date', '');
+    setValue('#todo-due-time', '');
+
+    await submit();
+
+    expect(saved).toEqual([{ title: 'Someday', description: null, dueDate: null, dueTime: null, listId: null, subtasks: [] }]);
+  });
+
+  it('opens the time wheel from the Due time field and writes the picked time back', async () => {
+    await create();
+    const time = el.querySelector<HTMLInputElement>('#todo-due-time')!;
+
+    time.click();
+    await fixture.whenStable();
+    expect(time.getAttribute('aria-expanded')).toBe('true');
+    const hours = el.querySelectorAll<HTMLElement>('app-time-wheel [aria-label="Hour"] [role=option]');
+    hours[7].click(); // 8
+    await fixture.whenStable();
+
+    expect(time.value.startsWith('08:') || time.value.startsWith('20:')).toBe(true);
+  });
+
+  it('closes only the time wheel on Escape in the time field', async () => {
+    await create();
+    const time = el.querySelector<HTMLInputElement>('#todo-due-time')!;
+    time.click();
+    await fixture.whenStable();
+
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    time.dispatchEvent(event);
+    await fixture.whenStable();
+
+    expect(el.querySelector('app-time-wheel')).toBeNull();
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('fills today when a time is picked without a date', async () => {
+    await create();
+    setValue('#todo-due-date', '');
+    setValue('#todo-due-time', '');
+
+    el.querySelector<HTMLButtonElement>('.time-input__btn')!.click();
+    await fixture.whenStable();
+
+    expect(el.querySelector<HTMLInputElement>('#todo-due-time')!.value).not.toBe('');
+    expect(el.querySelector<HTMLInputElement>('#todo-due-date')!.value).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
   it('rejects a due time without a due date', async () => {
     await create();
     setValue('#todo-title', 'Call mom');
+    setValue('#todo-due-date', '');
     setValue('#todo-due-time', '10:00');
 
     await submit();
