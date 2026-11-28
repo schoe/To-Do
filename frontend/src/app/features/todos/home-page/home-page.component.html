@@ -7,7 +7,10 @@
         <h1 class="greeting"><app-greeting-button /></h1>
         <p class="subtitle">{{ subtitle() }}</p>
       </div>
-      <a class="lists-link" routerLink="/lists">Lists ›</a>
+      <div class="header__actions">
+        <a class="lists-link" routerLink="/lists">Lists ›</a>
+        <app-theme-toggle />
+      </div>
     </header>
 
     <app-summary-tiles
@@ -20,7 +23,12 @@
   <section class="tasks" aria-labelledby="tasks-heading">
     <div class="tasks__header">
       <h2 id="tasks-heading">{{ heading() }}</h2>
-      <button type="button" class="add-btn" (click)="actions.openCreate()">+ Add task</button>
+      @if (layout.isDesktop()) {
+        <div class="header__actions">
+          <button type="button" class="add-btn" (click)="actions.openCreate()">+ Add task</button>
+          <app-theme-toggle />
+        </div>
+      }
     </div>
 
     @if (actions.actionError(); as message) {

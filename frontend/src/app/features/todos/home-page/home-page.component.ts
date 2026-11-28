@@ -16,6 +16,7 @@ import { DataSync } from '../../../core/data/data-sync.service';
 import { LayoutService } from '../../../core/layout/layout.service';
 import { GreetingButtonComponent } from '../../../core/profile/greeting-button/greeting-button.component';
 import { ProfileService } from '../../../core/profile/profile.service';
+import { ThemeToggleComponent } from '../../../core/theme/theme-toggle/theme-toggle.component';
 import { TodoListService } from '../../lists/todo-list.service';
 import { SummaryTilesComponent } from '../summary-tiles/summary-tiles.component';
 import { TodoActions } from '../todo-actions';
@@ -47,7 +48,7 @@ const EMPTY_MESSAGES: Record<TodoFilter, string> = {
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, SummaryTilesComponent, TodoItemComponent, TodoFormDialogComponent, GreetingButtonComponent],
+  imports: [RouterLink, SummaryTilesComponent, TodoItemComponent, TodoFormDialogComponent, GreetingButtonComponent, ThemeToggleComponent],
   providers: [TodoActions],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.css',

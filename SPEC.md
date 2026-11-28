@@ -218,7 +218,9 @@ Use it for look and feel: rounded cards, pastel colors, generous spacing, circul
 - **Completed tile**: full width under All and Overdue (lavender). Shows completed tasks, most recent first, each with when it was done; a task can be un-ticked from there.
 - The selected tile has an outline and is kept in the URL (`/?filter=overdue`), so it survives a reload and can be bookmarked. No filter means Today.
 - **Task list** titled "Today's Task" (changes to match the selected tile: "Scheduled", "All Tasks", "Overdue", "Completed"). Each row:
-  - circle checkbox to complete
+  - circle checkbox to complete (or un-complete). The row fades out over 0.5s before the change is sent, so it
+    leaves gently instead of vanishing; if the task is still listed afterwards (the save failed, or the page
+    shows done tasks too), it fades back in. With the OS "reduce motion" setting the change is sent at once.
   - due date and time (shows "Today", "Yesterday", "Tomorrow", or a date)
   - title
   - for completed tasks, "✓ Done {Today / Yesterday / date}, {time}"
@@ -347,6 +349,20 @@ green were adjusted to meet WCAG AA contrast.
 
 - Font: the system font stack (`system-ui`, Segoe UI, Roboto, ...). The design looks like Lato; using it
   would mean loading it from Google Fonts or bundling it.
+- **Light and dark theme.** Light is the default (the OS setting is not used). A toggle button at the right
+  end of every page header (on desktop, next to "+ Add task") shows a crescent moon in the light theme and a
+  sun in the dark theme; clicking it switches. The choice is remembered in the browser (localStorage
+  `mytodo.theme`) and applied before the app loads, so there is no light flash.
+- Dark colors are the `:root[data-theme='dark']` tokens in `styles.css`, taken from Color Hunt dark palettes
+  (colorhunt.co/palettes/dark). Base palette `#1A1A2E #16213E #0F3460 #E94560`: background `#1A1A2E`, cards
+  `#16213E`; text `#EEEEEE`, accent `#90B8F8` (dark text on filled buttons).
+- In dark mode each summary tile takes a darker Color Hunt color of its own hue, with light text: Today
+  `#205295`, Scheduled `#735F32`, All `#285A48`, Overdue `#88304E`, Completed `#533483`. List cards keep the
+  list's own (pastel) color with dark text (`--color-on-pastel`) in both themes.
+- Dialogs have a 2px `#7077A1` border in dark mode so they stand out from the dimmed page.
+- All dark colors meet the same contrast rules (checked: text 12-14.7:1, tiles 5.3-8.3:1, field borders 3.2:1).
+- On desktop the task heading row ("Today's Task", "+ Add task", theme toggle) lines up with "Hello" in the
+  sidebar.
 - Favicon: a person in front of a checklist on the accent blue (`public/favicon.svg`, with `favicon.ico` and
   `apple-touch-icon.png` fallbacks).
 
@@ -358,7 +374,7 @@ green were adjusted to meet WCAG AA contrast.
   including repository tests against local Postgres.)
 - End-to-end API acceptance tests (`ApiAcceptanceTest`) check the API acceptance criteria in section 10 through
   every layer against local Postgres, with a clock fixed in 2099. A rebuild can be checked by running them.
-- Frontend: service tests with mocked HTTP; components with logic are tested. (142 tests.)
+- Frontend: service tests with mocked HTTP; components with logic are tested. (148 tests.)
 - Basic accessibility: labels on inputs, keyboard operable, visible focus, sufficient contrast, `aria-label` on icon-only buttons.
   - Text contrast at least 4.5:1, form-field borders at least 3:1.
   - Dialogs return focus to the button that opened them. Confirm dialogs focus Cancel first.

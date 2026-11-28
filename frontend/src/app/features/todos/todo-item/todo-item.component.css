@@ -8,6 +8,15 @@
   background: var(--color-surface);
 }
 
+/* After the checkbox is clicked the row fades out (FADE_OUT_MS) before the page removes it. */
+.item {
+  transition: opacity 500ms ease-in-out;
+}
+
+.item--fading {
+  opacity: 0;
+}
+
 .item--done .title {
   color: var(--color-text-muted);
   text-decoration: line-through;

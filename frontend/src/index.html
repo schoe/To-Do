@@ -10,6 +10,15 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Apply a saved dark theme before the app loads, so the page doesn't flash light first (ThemeService). -->
+  <script>
+    try {
+      if (localStorage.getItem('mytodo.theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#1a1a2e';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <app-root></app-root>

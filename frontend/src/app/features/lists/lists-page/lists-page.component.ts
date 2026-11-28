@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { errorMessage, fieldErrors } from '../../../core/api/api-error';
 import { DataSync } from '../../../core/data/data-sync.service';
 import { LayoutService } from '../../../core/layout/layout.service';
+import { ThemeToggleComponent } from '../../../core/theme/theme-toggle/theme-toggle.component';
 import { ListCardComponent } from '../list-card/list-card.component';
 import { ListFormDialogComponent } from '../list-form-dialog/list-form-dialog.component';
 import { TodoListRequest } from '../todo-list.models';
@@ -13,7 +14,7 @@ import { TodoListService } from '../todo-list.service';
 /** "All Task List": one colored card per list, plus creating a new list (SPEC 7.2). */
 @Component({
   selector: 'app-lists-page',
-  imports: [RouterLink, ListCardComponent, ListFormDialogComponent],
+  imports: [RouterLink, ListCardComponent, ListFormDialogComponent, ThemeToggleComponent],
   templateUrl: './lists-page.component.html',
   styleUrl: './lists-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

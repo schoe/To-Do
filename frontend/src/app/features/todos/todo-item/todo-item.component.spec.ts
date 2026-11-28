@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 
 import { TodoResponse } from '../todo.models';
-import { SubtaskToggle, TodoItemComponent } from './todo-item.component';
+import { FADE_OUT_MS, SubtaskToggle, TodoItemComponent } from './todo-item.component';
 
 function makeTodo(overrides: Partial<TodoResponse> = {}): TodoResponse {
   return {
@@ -74,14 +75,52 @@ describe('TodoItemComponent', () => {
     expect(el.querySelector('.meta')).toBeNull();
   });
 
-  it('emits completedChange when the checkbox changes', async () => {
-    await render(makeTodo());
-    const emitted: boolean[] = [];
-    fixture.componentInstance.completedChange.subscribe((v) => emitted.push(v));
+  describe('completing', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
 
-    el.querySelector<HTMLInputElement>('.check__input')!.click();
+    it('fades the row out for 0.5s, then emits completedChange', async () => {
+      await render(makeTodo());
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const emitted: boolean[] = [];
+      fixture.componentInstance.completedChange.subscribe((v) => emitted.push(v));
 
-    expect(emitted).toEqual([true]);
+      el.querySelector<HTMLInputElement>('.check__input')!.click();
+      fixture.detectChanges();
+
+      expect(el.querySelector('.item')!.classList).toContain('item--fading');
+      expect(el.querySelector<HTMLInputElement>('.check__input')!.disabled).toBe(true);
+      vi.advanceTimersByTime(FADE_OUT_MS - 1);
+      expect(emitted).toEqual([]);
+      vi.advanceTimersByTime(1);
+      expect(emitted).toEqual([true]);
+    });
+
+    it('shows the row again if the reloaded task is still here (e.g. the save failed)', async () => {
+      await render(makeTodo());
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      el.querySelector<HTMLInputElement>('.check__input')!.click();
+      vi.advanceTimersByTime(FADE_OUT_MS);
+      vi.useRealTimers();
+
+      await render(makeTodo()); // the page reloaded: same task, new object, still not done
+
+      expect(el.querySelector('.item')!.classList).not.toContain('item--fading');
+      expect(el.querySelector<HTMLInputElement>('.check__input')!.checked).toBe(false);
+    });
+
+    it('emits right away when the user prefers reduced motion', async () => {
+      vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }) as MediaQueryList);
+      await render(makeTodo());
+      const emitted: boolean[] = [];
+      fixture.componentInstance.completedChange.subscribe((v) => emitted.push(v));
+
+      el.querySelector<HTMLInputElement>('.check__input')!.click();
+
+      expect(emitted).toEqual([true]);
+    });
   });
 
   it('emits subtaskToggle with the sub-task', async () => {

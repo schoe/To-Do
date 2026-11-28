@@ -2,7 +2,7 @@
   width: min(400px, calc(100% - 2 * var(--space-4)));
   margin: auto;
   padding: 0;
-  border: 0;
+  border: 2px solid var(--color-dialog-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg);
   color: var(--color-text);
@@ -59,7 +59,7 @@ p {
 
 .btn--danger {
   background: var(--color-danger);
-  color: #ffffff;
+  color: var(--color-danger-contrast);
 }
 
 .btn--primary:hover,

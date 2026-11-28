@@ -3,6 +3,9 @@
  * Colors are sampled from docs/design/mobile-reference.png; adjust to taste.
  */
 :root {
+  /* Light is the default; ThemeService sets data-theme="dark" on <html> for the dark theme below. */
+  color-scheme: light;
+
   /* Summary tiles */
   --color-today: #b4c4ff;
   --color-scheduled: #fff38a;
@@ -13,6 +16,13 @@
   /* Accent: "+" button, links. #2563eb gives 5.2:1 with white text (WCAG AA). */
   --color-accent: #2563eb;
   --color-accent-contrast: #ffffff;
+  /* Text on the pastel list cards, in both themes */
+  --color-on-pastel: #1c1c28;
+  /* Text and icon circle on the summary tiles (light text on the dark theme's tiles) */
+  --color-on-tile: #1c1c28;
+  --color-tile-icon-bg: rgb(255 255 255 / 60%);
+  /* Dialog outline: none in light, visible in dark where the dialog and page are both dark */
+  --color-dialog-border: transparent;
 
   /* Text and surfaces */
   --color-text: #1c1c28;
@@ -27,6 +37,7 @@
   /* 4.9:1 on the light red alert background, 5.4:1 on --color-surface */
   --color-danger: #c5221f;
   --color-danger-bg: #fde8e7;
+  --color-danger-contrast: #ffffff;
   --color-focus: #2563eb;
 
   /* List palette tokens (a list's color may be a hex or one of these names) */
@@ -63,6 +74,43 @@
   --content-max-width: 800px;
   --sidebar-width: 300px;
   --shadow-fab: 0 6px 16px rgb(37 99 235 / 35%);
+}
+
+/*
+ * Dark theme, based on Color Hunt dark palettes (colorhunt.co/palettes/dark). Base palette:
+ * #1A1A2E #16213E #0F3460 #E94560. Each summary tile takes a darker Color Hunt color of its own hue,
+ * with light text. Contrast (WCAG AA): text 12-14.7:1, muted 6.9-8.5:1, accent 7.9-8.5:1,
+ * danger 5.2-5.9:1, tile text 5.3-8.3:1, field borders 3.2:1 on inputs.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Summary tiles */
+  --color-today: #205295; /* #2C74B3 #205295 #144272 #0A2647 */
+  --color-scheduled: #735f32; /* #C69749 #735F32 #282A3A #000000 */
+  --color-all: #285a48; /* #B0E4CC #408A71 #285A48 #091413 */
+  --color-overdue: #88304e; /* #311D3F #522546 #88304E #E23E57 */
+  --color-completed: #533483; /* #E94560 #533483 #0F3460 #16213E */
+  --color-on-tile: #eeeeee;
+  --color-tile-icon-bg: rgb(255 255 255 / 14%);
+
+  /* Accent from #90B8F8 #5F85DB #26282B #353941, with dark text on filled buttons */
+  --color-accent: #90b8f8;
+  --color-accent-contrast: #1a1a2e;
+
+  --color-text: #eeeeee;
+  --color-text-muted: #b9b4c7;
+  --color-bg: #1a1a2e;
+  --color-surface: #16213e;
+  --color-surface-strong: #1f2b4d;
+  --color-border: #2d3250;
+  --color-border-strong: #7077a1;
+  --color-dialog-border: #7077a1;
+  --color-danger: #ff6464;
+  --color-danger-bg: #3b1c32;
+  --color-danger-contrast: #1a1a2e;
+  --color-focus: #90b8f8;
+  --shadow-fab: 0 6px 16px rgb(0 0 0 / 45%);
 }
 
 *,

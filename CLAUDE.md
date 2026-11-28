@@ -121,6 +121,8 @@ When unsure about Angular best practices, use the current official docs at angul
 
 - `core/` singleton services, interceptors, app-wide config
   - `api/api-error.ts` turns HTTP errors into user messages and per-field errors
+  - `theme/` `ThemeService` (light/dark, sets `data-theme` on `<html>`, saved in localStorage) and
+    `theme-toggle/` (moon/sun button at the right end of each page header)
   - `profile/` `ProfileService` (the user's name from `/api/profile`, the greeting, and whether the name popup
     is open), `name-dialog/` (asked once on the first visit; "Not now" is kept in localStorage) and
     `greeting-button/` (the greeting with the first name plus a pencil, one button that reopens the popup)
@@ -172,6 +174,11 @@ When unsure about Angular best practices, use the current official docs at angul
 
 - Plain CSS with shared variables. Design tokens (colors, spacing, radii, fonts) are defined once in
   `src/styles.css` and reused everywhere.
+- Two themes: light (`:root`) and dark (`:root[data-theme='dark']`). Never hard-code a color in a component; use
+  a token so both themes work. Summary tiles use `--color-on-tile` / `--color-tile-icon-bg` (dark tiles with
+  light text in the dark theme); list cards use `--color-on-pastel`; text on a danger fill uses
+  `--color-danger-contrast`; dialogs use `border: 2px solid var(--color-dialog-border)` (transparent in light).
+  The dark palette comes from colorhunt.co/palettes/dark. Check new colors for contrast in both themes.
 - Responsive by default. Keep styles inside the component's own stylesheet.
 - Breakpoints: mobile < 640px, tablet 640-1024px, desktop > 1024px (`DESKTOP_QUERY` in `layout.service.ts`).
 - Accessibility rules:

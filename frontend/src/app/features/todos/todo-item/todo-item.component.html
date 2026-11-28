@@ -1,11 +1,11 @@
-<article class="item" [class.item--done]="todo().completed" [attr.aria-busy]="busy()">
+<article class="item" [class.item--done]="todo().completed" [class.item--fading]="fading()" [attr.aria-busy]="busy()">
   <label class="check">
     <input
       type="checkbox"
       class="check__input"
       [checked]="todo().completed"
-      [disabled]="busy()"
-      (change)="completedChange.emit($any($event.target).checked)"
+      [disabled]="busy() || fading()"
+      (change)="onCompletedChange($event)"
     />
     <span class="check__circle" aria-hidden="true"></span>
     <span class="visually-hidden">Mark "{{ todo().title }}" as {{ todo().completed ? 'not done' : 'done' }}</span>

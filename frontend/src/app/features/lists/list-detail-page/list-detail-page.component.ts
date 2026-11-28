@@ -8,6 +8,7 @@ import { errorMessage, fieldErrors } from '../../../core/api/api-error';
 import { ConfirmService } from '../../../core/confirm/confirm.service';
 import { DataSync } from '../../../core/data/data-sync.service';
 import { LayoutService } from '../../../core/layout/layout.service';
+import { ThemeToggleComponent } from '../../../core/theme/theme-toggle/theme-toggle.component';
 import { TodoActions } from '../../todos/todo-actions';
 import { TodoFormDialogComponent } from '../../todos/todo-form-dialog/todo-form-dialog.component';
 import { TodoItemComponent } from '../../todos/todo-item/todo-item.component';
@@ -20,7 +21,7 @@ import { TodoListService } from '../todo-list.service';
 /** Tasks in one list (route /lists/:id), open first, then completed. */
 @Component({
   selector: 'app-list-detail-page',
-  imports: [RouterLink, TodoItemComponent, TodoFormDialogComponent, ListFormDialogComponent],
+  imports: [RouterLink, TodoItemComponent, TodoFormDialogComponent, ListFormDialogComponent, ThemeToggleComponent],
   providers: [TodoActions],
   templateUrl: './list-detail-page.component.html',
   styleUrl: './list-detail-page.component.css',

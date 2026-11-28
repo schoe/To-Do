@@ -17,6 +17,7 @@
   padding: var(--space-3) var(--space-4);
   border: 2px solid transparent;
   border-radius: var(--radius-md);
+  color: var(--color-on-tile);
   text-align: left;
   cursor: pointer;
   transition: transform 120ms ease, border-color 120ms ease;
@@ -48,14 +49,14 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 60%);
+  background: var(--color-tile-icon-bg);
 }
 
 .tile__icon svg {
   width: 18px;
   height: 18px;
   fill: none;
-  stroke: var(--color-text);
+  stroke: var(--color-on-tile);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;

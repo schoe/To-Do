@@ -11,6 +11,7 @@ import { TodoListService } from '../../lists/todo-list.service';
 import { SubtaskService } from '../subtask.service';
 import { SummaryResponse, TodoQuery, TodoResponse } from '../todo.models';
 import { TodoService } from '../todo.service';
+import { FADE_OUT_MS } from '../todo-item/todo-item.component';
 import { HomePageComponent } from './home-page.component';
 
 const todo: TodoResponse = {
@@ -60,6 +61,12 @@ describe('HomePageComponent', () => {
     } else {
       fixture.detectChanges();
     }
+  }
+
+  /** The row fades out before the change is sent (TodoItemComponent). */
+  async function afterFade(): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, FADE_OUT_MS + 20));
+    await fixture.whenStable();
   }
 
   beforeEach(() => {
@@ -171,7 +178,7 @@ describe('HomePageComponent', () => {
     const summaryCalls = todoService.getSummary.mock.calls.length;
 
     el.querySelector<HTMLInputElement>('.check__input')!.click();
-    await fixture.whenStable();
+    await afterFade();
 
     expect(todoService.setCompleted).toHaveBeenCalledWith(1, true);
     expect(todoService.getTodos.mock.calls.length).toBeGreaterThan(todoCalls);
@@ -191,7 +198,7 @@ describe('HomePageComponent', () => {
     await setup();
 
     el.querySelector<HTMLInputElement>('.check__input')!.click();
-    await fixture.whenStable();
+    await afterFade();
 
     expect(el.querySelector('.alert')?.textContent).toContain('Task with id 1 not found');
   });
