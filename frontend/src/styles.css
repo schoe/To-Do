@@ -85,30 +85,32 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  /* Summary tiles */
-  --color-today: #205295; /* #2C74B3 #205295 #144272 #0A2647 */
-  --color-scheduled: #735f32; /* #C69749 #735F32 #282A3A #000000 */
-  --color-all: #285a48; /* #B0E4CC #408A71 #285A48 #091413 */
-  --color-overdue: #88304e; /* #311D3F #522546 #88304E #E23E57 */
-  --color-completed: #533483; /* #E94560 #533483 #0F3460 #16213E */
+  /* Summary tiles: richer than the old navy set so they stand out on the near-black background,
+     each still at least 4.5:1 with the light tile text. */
+  --color-today: #1e5aa8;
+  --color-scheduled: #86661c;
+  --color-all: #2c6b4e;
+  --color-overdue: #a3364f;
+  --color-completed: #6a42a8;
   --color-on-tile: #eeeeee;
   --color-tile-icon-bg: rgb(255 255 255 / 14%);
 
-  /* Accent from #90B8F8 #5F85DB #26282B #353941, with dark text on filled buttons */
+  /* Accent #90B8F8, with near-black text on filled buttons */
   --color-accent: #90b8f8;
-  --color-accent-contrast: #1a1a2e;
+  --color-accent-contrast: #0a0a0a;
 
-  --color-text: #eeeeee;
-  --color-text-muted: #b9b4c7;
-  --color-bg: #1a1a2e;
-  --color-surface: #16213e;
-  --color-surface-strong: #1f2b4d;
-  --color-border: #2d3250;
-  --color-border-strong: #7077a1;
-  --color-dialog-border: #7077a1;
+  /* Neutral near-black base (#0a0a0a) with gray surfaces */
+  --color-text: #ededed;
+  --color-text-muted: #a3a3a3;
+  --color-bg: #0a0a0a;
+  --color-surface: #171717;
+  --color-surface-strong: #212121;
+  --color-border: #2a2a2a;
+  --color-border-strong: #737373;
+  --color-dialog-border: #737373;
   --color-danger: #ff6464;
-  --color-danger-bg: #3b1c32;
-  --color-danger-contrast: #1a1a2e;
+  --color-danger-bg: #2a1215;
+  --color-danger-contrast: #0a0a0a;
   --color-focus: #90b8f8;
   --shadow-fab: 0 6px 16px rgb(0 0 0 / 45%);
 }

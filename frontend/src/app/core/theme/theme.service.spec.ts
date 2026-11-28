@@ -42,7 +42,7 @@ describe('ThemeService', () => {
     expect(service.theme()).toBe('dark');
     expect(root.dataset['theme']).toBe('dark');
     expect(localStorage.getItem(THEME_KEY)).toBe('dark');
-    expect(meta.content).toBe('#1a1a2e');
+    expect(meta.content).toBe('#0a0a0a');
 
     service.toggle();
     TestBed.tick();

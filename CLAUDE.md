@@ -179,7 +179,7 @@ When unsure about Angular best practices, use the current official docs at angul
   a token so both themes work. Summary tiles use `--color-on-tile` / `--color-tile-icon-bg` (dark tiles with
   light text in the dark theme); list cards use `--color-on-pastel`; text on a danger fill uses
   `--color-danger-contrast`; dialogs use `border: 2px solid var(--color-dialog-border)` (transparent in light).
-  The dark palette comes from colorhunt.co/palettes/dark. Check new colors for contrast in both themes.
+  The dark theme is a neutral near-black (`#0a0a0a`) with gray surfaces. Check new colors for contrast in both themes.
 - Responsive by default. Keep styles inside the component's own stylesheet.
 - Breakpoints: mobile < 640px, tablet 640-1024px, desktop > 1024px (`DESKTOP_QUERY` in `layout.service.ts`).
 - Accessibility rules:

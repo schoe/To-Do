@@ -7,7 +7,7 @@ export type Theme = 'light' | 'dark';
 export const THEME_KEY = 'mytodo.theme';
 
 /** Browser toolbar color (meta theme-color) per theme; matches --color-bg in styles.css. */
-const THEME_COLOR: Record<Theme, string> = { light: '#ffffff', dark: '#1a1a2e' };
+const THEME_COLOR: Record<Theme, string> = { light: '#ffffff', dark: '#0a0a0a' };
 
 /**
  * Light or dark theme. Light is the default (the OS setting is not used). The dark colors are the

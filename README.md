@@ -30,7 +30,7 @@ accounts: it is a single-user app that keeps your name only for the greeting.
 - **Greeting**: "Hello, {first name}". The app asks for your name once and stores it in the database. Click
   the name to change it.
 - **Light and dark theme**: switch with the moon/sun button at the top right. The choice is remembered in the
-  browser. The dark colors come from [Color Hunt](https://colorhunt.co/palettes/dark) palettes.
+  browser. The dark theme uses a near-black background.
 - **Responsive layout**: phone layout with a floating "+" button, tablet layout, and a desktop layout with a
   sidebar.
 - **Accessible**: keyboard operable, visible focus, WCAG AA contrast in both themes, and the OS "reduce

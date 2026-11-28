@@ -357,14 +357,15 @@ green were adjusted to meet WCAG AA contrast.
   end of every page header (on desktop, next to "+ Add task") shows a crescent moon in the light theme and a
   sun in the dark theme; clicking it switches. The choice is remembered in the browser (localStorage
   `mytodo.theme`) and applied before the app loads, so there is no light flash.
-- Dark colors are the `:root[data-theme='dark']` tokens in `styles.css`, taken from Color Hunt dark palettes
-  (colorhunt.co/palettes/dark). Base palette `#1A1A2E #16213E #0F3460 #E94560`: background `#1A1A2E`, cards
-  `#16213E`; text `#EEEEEE`, accent `#90B8F8` (dark text on filled buttons).
-- In dark mode each summary tile takes a darker Color Hunt color of its own hue, with light text: Today
-  `#205295`, Scheduled `#735F32`, All `#285A48`, Overdue `#88304E`, Completed `#533483`. List cards keep the
-  list's own (pastel) color with dark text (`--color-on-pastel`) in both themes.
-- Dialogs have a 2px `#7077A1` border in dark mode so they stand out from the dimmed page.
-- All dark colors meet the same contrast rules (checked: text 12-14.7:1, tiles 5.3-8.3:1, field borders 3.2:1).
+- Dark colors are the `:root[data-theme='dark']` tokens in `styles.css`: a neutral near-black background
+  `#0A0A0A`, gray cards `#171717`, text `#EDEDED`, muted text `#A3A3A3`, accent `#90B8F8` (near-black text on
+  filled buttons).
+- In dark mode each summary tile has a richer color of its own hue that stands out on the near-black
+  background, with light text: Today `#1E5AA8`, Scheduled `#86661C`, All `#2C6B4E`, Overdue `#A3364F`, Completed
+  `#6A42A8`. List cards keep the list's own (pastel) color with dark text (`--color-on-pastel`) in both themes.
+- Dialogs have a 2px `#737373` border in dark mode so they stand out from the dimmed page.
+- All dark colors meet the same contrast rules (checked: text 15.3-16.9:1, muted text 6.4-7.9:1, tiles
+  4.6-6.1:1, field borders 3.8:1).
 - On desktop the task heading row ("Today's Task", "+ Add task", theme toggle) lines up with "Hello" in the
   sidebar.
 - Favicon: a person in front of a checklist on the accent blue (`public/favicon.svg`, with `favicon.ico` and
