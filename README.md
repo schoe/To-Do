@@ -1,5 +1,11 @@
 # My To-Do
 
+## Personal Note
+
+I'm finally diving into AI and experimenting with vibe coding using Claude. I built this project with very little hands-on coding!
+
+## Project Description
+
 A personal to-do app with due dates, sub-tasks and colored lists. The home screen shows a quick summary
 (Today, Scheduled, All, Overdue, Completed) and the tasks for the selected one. It works on phone, tablet and
 desktop, in a light or dark theme.
@@ -35,16 +41,16 @@ The full specification is in [SPEC.md](SPEC.md). UI references and wireframes ar
 
 ## Tech stack
 
-| Area      | Technology                                                                            |
-| --------- | ------------------------------------------------------------------------------------- |
-| Backend   | Java 25, Spring Boot 4.2 (Web MVC, Data JPA, Validation), Maven, Lombok               |
-| Mapping   | MapStruct 1.6                                                                         |
-| Database  | PostgreSQL 17 (default) or in-memory H2, chosen with a Maven profile                  |
-| Schema    | Flyway migrations; Hibernate only validates the tables                                |
-| API docs  | springdoc-openapi 3.2 (Swagger UI)                                                    |
-| Frontend  | Angular 22 (standalone components, signals, zoneless), TypeScript 6, RxJS             |
-| Styling   | Plain CSS with design tokens (no UI library)                                          |
-| Tests     | JUnit 5, Mockito, MockMvc (backend); Vitest (frontend)                                |
+| Area     | Technology                                                                |
+| -------- | ------------------------------------------------------------------------- |
+| Backend  | Java 25, Spring Boot 4.2 (Web MVC, Data JPA, Validation), Maven, Lombok   |
+| Mapping  | MapStruct 1.6                                                             |
+| Database | PostgreSQL 17 (default) or in-memory H2, chosen with a Maven profile      |
+| Schema   | Flyway migrations; Hibernate only validates the tables                    |
+| API docs | springdoc-openapi 3.2 (Swagger UI)                                        |
+| Frontend | Angular 22 (standalone components, signals, zoneless), TypeScript 6, RxJS |
+| Styling  | Plain CSS with design tokens (no UI library)                              |
+| Tests    | JUnit 5, Mockito, MockMvc (backend); Vitest (frontend)                    |
 
 Exact versions are listed in [SPEC.md, section 8.1](SPEC.md).
 
@@ -93,12 +99,12 @@ cd backend
 cp .env.example .env
 ```
 
-| Variable        | Default                                     | Meaning                                                |
-| --------------- | ------------------------------------------- | ------------------------------------------------------ |
-| `DB_URL`        | `jdbc:postgresql://localhost:5432/tododb`   | JDBC URL                                               |
-| `DB_USERNAME`   | `todo`                                      | Database user                                          |
-| `DB_PASSWORD`   | `todo`                                      | Database password                                      |
-| `APP_TIME_ZONE` | the server's time zone                      | IANA zone used for "today" and "overdue", e.g. `America/New_York` |
+| Variable        | Default                                   | Meaning                                                           |
+| --------------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| `DB_URL`        | `jdbc:postgresql://localhost:5432/tododb` | JDBC URL                                                          |
+| `DB_USERNAME`   | `todo`                                    | Database user                                                     |
+| `DB_PASSWORD`   | `todo`                                    | Database password                                                 |
+| `APP_TIME_ZONE` | the server's time zone                    | IANA zone used for "today" and "overdue", e.g. `America/New_York` |
 
 `.env` is ignored by Git. Environment variables with the same names work too.
 
@@ -163,17 +169,17 @@ criteria in SPEC.md through every layer.
 
 ## API overview
 
-| Method                | Path                                        | Purpose                                  |
-| --------------------- | ------------------------------------------- | ---------------------------------------- |
-| GET, POST             | `/api/todos`                                | List tasks (`?filter=today\|scheduled\|overdue\|all\|completed`, `listId`, `completed`) or create one |
-| GET, PUT, DELETE      | `/api/todos/{id}`                           | Read, update or delete a task            |
-| PATCH                 | `/api/todos/{id}/completed`                 | Complete or un-complete a task           |
-| GET                   | `/api/todos/summary`                        | Counts for the five tiles                |
-| POST                  | `/api/todos/{todoId}/subtasks`              | Add a sub-task                           |
-| PUT, DELETE           | `/api/todos/{todoId}/subtasks/{id}`         | Update or delete a sub-task              |
-| GET, POST             | `/api/lists`                                | All lists (with task counts) or create one |
-| PUT, DELETE           | `/api/lists/{id}`                           | Rename/recolor or delete a list          |
-| GET, PUT              | `/api/profile`                              | The user's name for the greeting         |
+| Method           | Path                                | Purpose                                                                                               |
+| ---------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| GET, POST        | `/api/todos`                        | List tasks (`?filter=today\|scheduled\|overdue\|all\|completed`, `listId`, `completed`) or create one |
+| GET, PUT, DELETE | `/api/todos/{id}`                   | Read, update or delete a task                                                                         |
+| PATCH            | `/api/todos/{id}/completed`         | Complete or un-complete a task                                                                        |
+| GET              | `/api/todos/summary`                | Counts for the five tiles                                                                             |
+| POST             | `/api/todos/{todoId}/subtasks`      | Add a sub-task                                                                                        |
+| PUT, DELETE      | `/api/todos/{todoId}/subtasks/{id}` | Update or delete a sub-task                                                                           |
+| GET, POST        | `/api/lists`                        | All lists (with task counts) or create one                                                            |
+| PUT, DELETE      | `/api/lists/{id}`                   | Rename/recolor or delete a list                                                                       |
+| GET, PUT         | `/api/profile`                      | The user's name for the greeting                                                                      |
 
 Errors use one JSON shape: `{ timestamp, status, error, message, fieldErrors[] }`. Details are in
 [SPEC.md, section 6](SPEC.md) and in Swagger UI.
